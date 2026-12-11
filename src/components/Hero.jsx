@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, SplitText, RM } from '../lib/gsap.js';
 import { FX } from '../lib/fx.js';
+import SaveDate from './SaveDate.jsx';
 
 /* The card drawn from the envelope: names on cream cotton paper inside a
    torn-paper collage of painted bougainvillea, clouds and the haveli. */
@@ -16,7 +17,7 @@ export default function Hero({ play }) {
       .from(split.chars, { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1.2, stagger: 0.05 }, 0.8)
       .from('.ph .amp', { autoAlpha: 0, duration: 1 }, 1.4)
       .from('.ph .rule', { scaleX: 0, autoAlpha: 0, duration: 1.1 }, 1.8)
-      .from('.ph .dt,.ph .pl', { autoAlpha: 0, y: 8, duration: 1, stagger: 0.12 }, 2)
+      .from('.ph .dt,.ph .pl,.ph .savedate', { autoAlpha: 0, y: 8, duration: 1, stagger: 0.12 }, 2)
       .add(() => FX.motes(true), 1.2);
     gsap.to('.ph .frm', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } });
   }, { scope: ref, dependencies: [play] });
@@ -29,6 +30,7 @@ export default function Hero({ play }) {
         <svg className="rule" viewBox="0 0 200 20" aria-hidden="true"><use href="#rule" /></svg>
         <div className="dt">31 . 01 . 2027</div>
         <div className="pl">Chandigarh</div>
+        <SaveDate className="hsd" />
       </div>
     </section>
   );

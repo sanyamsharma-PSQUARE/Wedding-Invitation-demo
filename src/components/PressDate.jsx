@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger, RM, haptic } from '../lib/gsap.js';
 import { FX } from '../lib/fx.js';
+import SaveDate from './SaveDate.jsx';
 
 const HEART = 'M22 40C11 32 3 25 3 16C3 9 8 4 14 4C18 4 21 7 22 10C23 7 26 4 30 4C36 4 41 9 41 16C41 25 33 32 22 40Z';
 const first = new Date(2027, 0, 1).getDay();
@@ -101,6 +102,7 @@ export default function PressDate() {
       <div className="after">
         <p>And the celebrations continue with our reception on Monday, 1 February.</p>
         <div className="cal"><span className="lab">January 2027</span><div className="g">{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => <b key={i}>{l}</b>)}{days}</div></div>
+        <SaveDate />
       </div>
     </section>
   );
