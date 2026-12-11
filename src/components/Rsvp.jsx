@@ -76,7 +76,7 @@ export default function Rsvp() {
       <div className="hd"><span className="lab" data-r="">Kindly respond</span><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
       {!done && (
         <form className="form" noValidate onSubmit={submit}>
-          <img className="ps" src="art/pseal.webp" alt="" />
+          
           <div className={`fl${errors.name ? ' bad' : ''}`}>
             <label htmlFor="nm">Your name</label>
             <input type="text" id="nm" autoComplete="name" placeholder="e.g. Simran Kaur" value={name} onChange={(e) => { setName(e.target.value); setErrors((x) => ({ ...x, name: false })); }} />

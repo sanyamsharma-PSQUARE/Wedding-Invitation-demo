@@ -8,10 +8,10 @@ import Preloader from './components/Preloader.jsx';
 import Envelope from './components/Envelope.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
+import Courtyard from './components/Courtyard.jsx';
 import PressDate from './components/PressDate.jsx';
 import Countdown from './components/Countdown.jsx';
 import Functions from './components/Functions.jsx';
-import Notes from './components/Notes.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Finale from './components/Finale.jsx';
 import Toast from './components/Toast.jsx';
@@ -57,10 +57,10 @@ export default function App() {
       <main id="app" ref={app}>
         <Hero play={phase === 'open'} />
         <Invitation />
+        <Courtyard />
         <PressDate />
         <Countdown />
         <Functions />
-        <Notes />
         <Rsvp />
         <Finale />
       </main>
