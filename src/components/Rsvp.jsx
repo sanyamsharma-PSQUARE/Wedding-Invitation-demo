@@ -76,6 +76,8 @@ export default function Rsvp() {
       <div className="hd"><span className="lab" data-r="">Kindly respond</span><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
       {!done && (
         <form className="form" noValidate onSubmit={submit}>
+          <p className="fh">Kindly reply</p>
+          <p className="fsub">We would love to know if you can make it</p>
           
           <div className={`fl${errors.name ? ' bad' : ''}`}>
             <label htmlFor="nm">Your name</label>
@@ -83,7 +85,7 @@ export default function Rsvp() {
             <div className="err">Please tell us your name.</div>
           </div>
           <div className="fl">
-            <label htmlFor="ph">Phone <span className="opt">(optional)</span></label>
+            <label htmlFor="ph">Phone number <span className="opt">optional</span></label>
             <input type="tel" id="ph" autoComplete="tel" inputMode="tel" placeholder="+91 98xxx xxxxx" value={phone} onChange={(e) => setPhone(e.target.value)} />
           </div>
           <fieldset className={`fl${errors.att ? ' bad' : ''}`}>
@@ -125,7 +127,7 @@ export default function Rsvp() {
             </div>
           )}
           <div className="fl">
-            <label htmlFor="msg">A blessing for the couple <span className="opt">(optional)</span></label>
+            <label htmlFor="msg">A blessing for the couple <span className="opt">optional</span></label>
             <textarea id="msg" placeholder="Write a few words for Prabhsimran and Aarzoo" value={msg} onChange={(e) => setMsg(e.target.value)} />
           </div>
           <button className="btn fill send" type="submit" disabled={sending}>{sending ? 'Sending your reply' : 'Send my reply'}</button>

@@ -11,7 +11,7 @@ import Invitation from './components/Invitation.jsx';
 import Courtyard from './components/Courtyard.jsx';
 import PressDate from './components/PressDate.jsx';
 import Countdown from './components/Countdown.jsx';
-import Functions from './components/Functions.jsx';
+import Timeline from './components/Timeline.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Finale from './components/Finale.jsx';
 import Toast from './components/Toast.jsx';
@@ -60,7 +60,7 @@ export default function App() {
         <Courtyard />
         <PressDate />
         <Countdown />
-        <Functions />
+        <Timeline />
         <Rsvp />
         <Finale />
       </main>

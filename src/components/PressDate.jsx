@@ -4,8 +4,6 @@ import { gsap, ScrollTrigger, RM, haptic } from '../lib/gsap.js';
 import { FX } from '../lib/fx.js';
 import SaveDate from './SaveDate.jsx';
 
-const HEART = 'M22 40C11 32 3 25 3 16C3 9 8 4 14 4C18 4 21 7 22 10C23 7 26 4 30 4C36 4 41 9 41 16C41 25 33 32 22 40Z';
-const first = new Date(2027, 0, 1).getDay();
 const HOLD = 1.1; // seconds
 
 /* Press and hold the pearl seal: a champagne ring fills, the seal presses
@@ -38,9 +36,6 @@ export default function PressDate() {
         .to('.phint,.alt', { autoAlpha: 0, duration: 0.4 }, 0)
         .to('.after', { autoAlpha: 1, duration: 1 }, 0.6)
         .from('.after > *', { y: 20, duration: 1, stagger: 0.15, ease: 'power3.out' }, 0.6)
-        .fromTo('.cal .m path', { drawSVG: 0, fillOpacity: 0 }, { drawSVG: '100%', duration: 1.3, ease: 'power2.inOut' }, 1.3)
-        .to('.cal .m path', { fillOpacity: 1, duration: 0.6 }, 2.4)
-        .fromTo('.cal .m svg', { scale: 1 }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 2.6)
         .add(() => ScrollTrigger.refresh());
     };
 
@@ -79,14 +74,6 @@ export default function PressDate() {
     };
   }, { scope: ref });
 
-  const days = [];
-  for (let k = 0; k < first; k++) days.push(<span key={`b${k}`} />);
-  for (let d = 1; d <= 31; d++) {
-    days.push(d === 31
-      ? <span key={d} className="m">31<svg viewBox="0 0 44 44" aria-hidden="true"><path d={HEART} /></svg></span>
-      : <span key={d}>{d}</span>);
-  }
-
   return (
     <section className="sec press" id="date" ref={ref}>
       <div className="hd"><span className="lab" data-r="">The wedding day</span><h2 data-split="">Save the date</h2><p data-r="">Press and hold the seal to reveal it</p></div>
@@ -101,7 +88,6 @@ export default function PressDate() {
       <button className="alt" onClick={() => api.current.reveal && api.current.reveal()}>Reveal without pressing</button>
       <div className="after">
         <p>And the celebrations continue with our reception on Monday, 1 February.</p>
-        <div className="cal"><span className="lab">January 2027</span><div className="g">{['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((l, i) => <b key={i}>{l}</b>)}{days}</div></div>
         <SaveDate />
       </div>
     </section>

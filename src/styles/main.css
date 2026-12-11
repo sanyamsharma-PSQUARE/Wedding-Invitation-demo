@@ -369,3 +369,56 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .savedate .sdg{min-height:40px;display:inline-flex;align-items:center;font:italic 400 15px var(--serif);color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .ph .hsd{margin-top:18px}
 .ph .hsd .btn{min-height:44px;padding:0 22px;font-size:11px}
+
+/* ---------- date plate: lining figures, clear spacing ---------- */
+.plate .dt{gap:4px}
+.plate .dn{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;line-height:.95;margin:10px 0 8px}
+.after .savedate{margin-top:22px}
+
+/* ---------- celebrations timeline ---------- */
+.tls{background:var(--paper2)}
+.tl2{position:relative;margin:44px auto 0;max-width:360px}
+.tl2 ol{list-style:none;margin:0;padding:0}
+.rail2{position:absolute;left:21px;top:10px;bottom:10px;width:1px;background:var(--line2)}
+.rail2 .rfill{position:absolute;inset:0;width:1.5px;left:-.25px;background:linear-gradient(var(--champl),var(--champd));transform:scaleY(0);transform-origin:top}
+.ptr{position:absolute;left:21px;width:18px;height:17px;translate:-50% -50%;fill:var(--champd);filter:drop-shadow(0 2px 4px rgba(120,95,55,.35));z-index:2}
+.ev2{position:relative;padding:0 0 46px 58px}
+.ev2:last-child{padding-bottom:6px}
+.ev2 .node{position:absolute;left:21px;top:9px;width:11px;height:11px;translate:-50% 0;rotate:45deg;background:var(--paper2);border:1px solid var(--champ);transition:background-color .5s,border-color .5s}
+.ev2 .when,.ev2 .nm2,.ev2 .meta,.ev2 .more{opacity:.32;transition:opacity .7s var(--eo),transform .7s var(--eo);transform:translateX(6px)}
+.ev2[data-on] .when,.ev2[data-on] .nm2,.ev2[data-on] .meta,.ev2[data-on] .more{opacity:1;transform:none}
+.ev2[data-on] .node{background:var(--champd);border-color:var(--champd)}
+.ev2 .when{margin:0;font:400 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--champd)}
+.ev2 .nm2{margin:6px 0 0;font:300 italic 40px/1.05 var(--serif);color:var(--ink)}
+.ev2 .meta{margin:8px 0 0;font:italic 400 17px/1.45 var(--serif);color:var(--mut)}
+.ev2 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;padding:0;border:0;background:none;cursor:pointer;font:400 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--line)}
+.ev2 .more svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.3;transition:transform .35s var(--eo)}
+.ev2.open .more svg{transform:rotate(180deg)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--eo)}
+.ev2.open .det{grid-template-rows:1fr}
+.det .in{overflow:hidden}
+.det dl{display:grid;gap:12px;margin:18px 0 0}
+.det dt{font:400 10px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--champd)}
+.det dd{margin:2px 0 0;font:500 18px/1.35 var(--serif)}
+.det dd span{display:block;font-style:italic;font-weight:400;color:var(--mut)}
+.sch2{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line2);display:grid;gap:6px;font-size:17px}
+.sch2 span{display:inline-block;min-width:80px;font:400 10.5px var(--sans);letter-spacing:.16em;color:var(--champd)}
+.det .nt{margin:14px 0 0;font:italic 400 16px/1.45 var(--serif);color:var(--mut)}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.tls .note{margin-top:30px}
+
+/* ---------- RSVP form: clear hierarchy ---------- */
+.form{padding:64px 26px 32px}
+.form .fh{margin:0;text-align:center;font:300 italic 38px/1.1 var(--serif);color:var(--ink)}
+.form .fsub{margin:6px 0 34px;text-align:center;font:italic 400 17px var(--serif);color:var(--mut)}
+.fl{margin:0 0 30px}
+.fl>label,.fl legend{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;margin-bottom:4px;font:500 19px/1.3 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.fl .opt{font:400 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.fl input[type=text],.fl input[type=tel],.fl textarea{font:400 20px var(--serif);padding:10px 0;min-height:48px;border-bottom:1px solid rgba(149,118,80,.45)}
+.fl textarea{min-height:88px}
+.fl input::placeholder,.fl textarea::placeholder{color:#A89C8B;font-style:italic;font-size:18px}
+.fl .chips{margin-top:8px}
+.chip span{min-height:46px;padding:0 20px;font-size:18px;border-color:rgba(149,118,80,.45)}
+.step{margin-top:8px}
+.send{margin-top:6px;min-height:52px}
+.fine{margin-top:16px}
