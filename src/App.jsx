@@ -5,7 +5,7 @@ import { FX } from './lib/fx.js';
 import { initTextures } from './lib/textures.js';
 import sprites from "./components/sprites.js";
 import Preloader from './components/Preloader.jsx';
-import Envelope from './components/Envelope.jsx';
+import Opening3D from './components/Opening3D.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Courtyard from './components/Courtyard.jsx';
@@ -52,7 +52,7 @@ export default function App() {
     <>
       <div dangerouslySetInnerHTML={{ __html: sprites }} />
       {!preGone && <Preloader onDone={() => { setPhase('envelope'); setTimeout(() => setPreGone(true), 1200); }} />}
-      {!stageGone && <Envelope active={phase !== 'loading'} onOpen={() => { scrollTo(0, 0); setPhase('open'); }} onGone={() => setStageGone(true)} />}
+      {!stageGone && <Opening3D active={phase !== 'loading'} onOpen={() => { scrollTo(0, 0); setPhase('open'); }} onGone={() => setStageGone(true)} />}
       <canvas id="fx" aria-hidden="true" />
       <main id="app" ref={app}>
         <Hero play={phase === 'open'} />

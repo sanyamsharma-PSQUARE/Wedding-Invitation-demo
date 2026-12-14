@@ -1,23 +1,16 @@
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, SplitText, RM } from '../lib/gsap.js';
+import { gsap, RM } from '../lib/gsap.js';
 import { FX } from '../lib/fx.js';
 
-/* The card drawn from the envelope: names on cream cotton paper inside a
+/* The card drawn from the envelope (first screen): names on cream cotton paper inside a
    torn-paper collage of painted bougainvillea, clouds and the haveli. */
 export default function Hero({ play }) {
   const ref = useRef(null);
   useGSAP(() => {
-    if (!play || RM) return;
-    const split = SplitText.create('.ph .nm .w', { type: 'chars' });
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .fromTo('.ph .frm', { scale: 1.1 }, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0)
-      .from('.ph .lab', { autoAlpha: 0, duration: 1.2 }, 0.6)
-      .from(split.chars, { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1.2, stagger: 0.05 }, 0.8)
-      .from('.ph .amp', { autoAlpha: 0, duration: 1 }, 1.4)
-      .from('.ph .rule', { scaleX: 0, autoAlpha: 0, duration: 1.1 }, 1.8)
-      .from('.ph .dt,.ph .pl', { autoAlpha: 0, y: 8, duration: 1, stagger: 0.12 }, 2)
-      .add(() => FX.motes(true), 1.2);
+    // The card that rose out of the envelope already shows this screen,
+    // exactly, so nothing here animates in a second time.
+    if (play && !RM) FX.motes(true);
     gsap.to('.ph .frm', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true } });
   }, { scope: ref, dependencies: [play] });
   return (
