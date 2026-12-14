@@ -1,30 +1,39 @@
 import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { Leaf, Sun, MusicNotesSimple, HandHeart, Sparkle } from '@phosphor-icons/react';
 import { gsap, ScrollTrigger, RM, haptic } from '../lib/gsap.js';
 import { FUNCTIONS } from '../data/content.js';
 
-const ICON = { mehendi: Leaf, haldi: Sun, sangeet: MusicNotesSimple, wedding: HandHeart, reception: Sparkle };
+/* The celebrations as a printed programme. A gold line runs down the
+   middle; each celebration has an engraved illustration on one side and
+   its details on the other, leaning in toward the line.
+   Type, in order of importance:
+     time   Pinyon Script, gold, the line's hero
+     name   Cormorant 600 small caps
+     date / venue / links   Cormorant italic, muted */
+const ALT = {
+  mehendi: 'A hand with henna holding a henna cone',
+  haldi: 'A bowl of turmeric paste with marigolds',
+  sangeet: 'A dholak drum with tassels',
+  wedding: 'Two wedding garlands of roses and jasmine',
+  reception: 'A crystal chandelier',
+};
+const lower = (t) => t.replace(' onwards', '').replace(/ (AM|PM)/, (m) => m.toLowerCase());
 
-/* One type system for every celebration:
-   date   Jost 10.5 caps, champagne
-   name   Cormorant 300, 30px, upright
-   detail Cormorant 400, 16.5px, muted
-   action Jost 10.5 caps
-   Rows alternate around a central gold line: medallion on one side,
-   words on the other, both leaning in toward the line. */
 function Row({ f, i, open, onToggle }) {
-  const Icon = ICON[f.id] || Sparkle;
-  const side = i % 2 ? 'r' : 'l'; // l: words on the right of the line
+  const side = i % 2 ? 'r' : 'l'; // l: art left, words right
   return (
-    <li className={`ev3 ${side}${open ? ' open' : ''}`}>
-      <div className="md" aria-hidden="true"><span><Icon size={26} weight="thin" /></span></div>
+    <li className={`pg ${side}${open ? ' open' : ''}`}>
+      <figure className="art"><img src={`art/ev-${f.id}.webp`} alt={ALT[f.id] || ''} loading="lazy" /></figure>
       <span className="nd" aria-hidden="true" />
       <div className="tx">
-        <p className="dt3"><abbr title={`${f.day} ${f.date} ${f.month}`}>{f.day.slice(0, 3)} {f.date} {f.mo}</abbr></p>
-        <h3 className="nm3">{f.name}</h3>
-        <p className="mt3">{f.time}<br />{f.venue}</p>
-        <button className="mo3" aria-expanded={open} onClick={onToggle}>{open ? 'Close' : 'Details'}</button>
+        <p className="pd">{f.day}, {f.date} {f.month}</p>
+        <p className="pt"><span>{lower(f.time)}</span></p>
+        <h3 className="pn3">{f.name}</h3>
+        <p className="pv">{f.venue}</p>
+        <p className="pl">
+          <a href={f.maps} target="_blank" rel="noopener">Directions</a>
+          <button aria-expanded={open} onClick={onToggle}>{open ? 'Close' : 'Details'}</button>
+        </p>
       </div>
       <div className="dx" aria-hidden={!open}>
         <div className="in">
@@ -35,10 +44,7 @@ function Row({ f, i, open, onToggle }) {
             </dl>
             {f.schedule && <ol className="sch3">{f.schedule.map(([t, e]) => <li key={t}><span>{t}</span><span>{e}</span></li>)}</ol>}
             {f.note && <p className="nt3">{f.note}</p>}
-            <div className="acts3">
-              <a className="btn fill sm" href={f.maps} target="_blank" rel="noopener">Directions</a>
-              <a className="btn sm" href={f.calendarUrl} target="_blank" rel="noopener">Add to calendar</a>
-            </div>
+            <div className="acts3"><a className="btn sm" href={f.calendarUrl} target="_blank" rel="noopener">Add to calendar</a></div>
           </div>
         </div>
       </div>
@@ -51,14 +57,18 @@ export default function Timeline() {
   const [open, setOpen] = useState(-1);
 
   useGSAP(() => {
-    const rows = gsap.utils.toArray('.ev3');
+    const rows = gsap.utils.toArray('.pg');
     if (RM) { gsap.set('.rfill3', { scaleY: 1 }); rows.forEach((r) => { r.dataset.on = ''; }); return; }
-    gsap.fromTo('.rfill3', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl3', start: 'top 65%', end: 'bottom 65%', scrub: 0.6 } });
+    gsap.fromTo('.rfill3', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.prog', start: 'top 60%', end: 'bottom 60%', scrub: 0.6 } });
     rows.forEach((r) => {
-      const fromX = r.classList.contains('l') ? 18 : -18;
-      gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 78%', once: true, onEnter: () => { r.dataset.on = ''; haptic(5); } } })
-        .from(r.querySelector('.md span'), { scale: 0.86, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0)
-        .from(r.querySelectorAll('.tx > *'), { x: fromX, autoAlpha: 0, duration: 1, stagger: 0.07, ease: 'expo.out' }, 0.08);
+      const left = r.classList.contains('l');
+      gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 74%', once: true, onEnter: () => { r.dataset.on = ''; haptic(5); } } })
+        // the engraving draws in, as if inked from the side nearest the line
+        .fromTo(r.querySelector('.art img'), { clipPath: left ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)', autoAlpha: 0.3 }, { clipPath: 'inset(0 0% 0 0%)', autoAlpha: 1, duration: 1.6, ease: 'power2.inOut' }, 0)
+        .from(r.querySelector('.pd'), { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.15)
+        // the time is written in, left to right
+        .fromTo(r.querySelector('.pt span'), { clipPath: 'inset(-20% 100% -30% 0)' }, { clipPath: 'inset(-20% 0% -30% 0)', duration: 1.1, ease: 'power2.inOut' }, 0.3)
+        .from(r.querySelectorAll('.pn3,.pv,.pl'), { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.75);
     });
   }, { scope: ref });
 
@@ -66,8 +76,8 @@ export default function Timeline() {
 
   return (
     <section className="sec tls" id="functions" ref={ref}>
-      <div className="hd"><h2 data-split="">Five days of joy</h2><p data-r="">29 January to 1 February 2027</p></div>
-      <div className="tl3">
+      <div className="hd"><h2 data-split="">The celebrations</h2><p data-r="">29 January to 1 February 2027</p></div>
+      <div className="prog">
         <span className="rail3" aria-hidden="true"><i className="rfill3" /></span>
         <ol>{FUNCTIONS.map((f, i) => <Row key={f.id} f={f} i={i} open={open === i} onToggle={() => toggle(i)} />)}</ol>
       </div>

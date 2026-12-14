@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
-import { gsap, ScrollTrigger, RM, haptic } from '../lib/gsap.js';
+import { gsap, RM } from '../lib/gsap.js';
 import { SITE } from '../data/content.js';
 import SaveDate from './SaveDate.jsx';
 
@@ -14,31 +14,25 @@ function timeLeft() {
   return `${plural(h, 'hour')} and ${plural(mi, 'minute')} to go`;
 }
 
-/* The date card from the invitation suite, under a sheet of vellum tissue
-   held by a gold brad. The date shows faintly through the tissue; when the
-   card comes into view (or is tapped) the tissue lifts away. */
+/* The date card from the invitation suite: the painted view in an arch,
+   the wedding date set large, the reception beneath it. Nothing is hidden;
+   as the card arrives the painting unveils and the numerals rise. */
 export default function DateCard() {
   const ref = useRef(null);
-  const done = useRef(false);
   const [left, setLeft] = useState(timeLeft);
   useEffect(() => { const id = setInterval(() => setLeft(timeLeft()), 30000); return () => clearInterval(id); }, []);
 
-  const { contextSafe } = useGSAP(() => {
-    if (RM) { gsap.set('.vel', { autoAlpha: 0 }); done.current = true; return; }
-    ScrollTrigger.create({ trigger: '.dcrd', start: 'center 62%', once: true, onEnter: () => lift() });
+  useGSAP(() => {
+    if (RM) return;
+    gsap.timeline({ scrollTrigger: { trigger: '.dcrd', start: 'top 72%', once: true } })
+      .fromTo('.dcrd .vig', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power3.inOut' }, 0)
+      .fromTo('.dcrd .vig img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
+      .from('.dcrd .dd', { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.6)
+      .from('.dcrd .dnum span', { yPercent: 105, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, 0.7)
+      .from('.dcrd .dmy, .dcrd .dw', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.95)
+      .from('.dcrd .rule', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.15)
+      .from('.dcrd .rc > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.3);
   }, { scope: ref });
-
-  const lift = contextSafe(() => {
-    if (done.current) return;
-    done.current = true;
-    haptic(8);
-    gsap.timeline({ defaults: { ease: 'power3.inOut' } })
-      .to('.vel', { rotationX: -58, y: -46, duration: 1.5 }, 0)
-      .to('.vel', { autoAlpha: 0, duration: 0.7, ease: 'power1.in' }, 0.85)
-      .fromTo('.dcrd .vig img', { scale: 1.08 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0.2)
-      .from('.dcrd .dnum span', { yPercent: 105, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, 0.55)
-      .from('.dcrd .dd, .dcrd .dmy, .dcrd .left', { autoAlpha: 0, y: 8, duration: 0.9, stagger: 0.1, ease: 'power3.out' }, 0.7);
-  });
 
   return (
     <section className="sec dsec" id="date" ref={ref}>
@@ -49,15 +43,12 @@ export default function DateCard() {
           <p className="dd">Sunday</p>
           <p className="dnum" aria-label="31"><span>3</span><span>1</span></p>
           <p className="dmy">January 2027</p>
+          <p className="dw">The wedding</p>
           <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
-          <p className="left">{left}</p>
+          <div className="rc"><p className="rcd">Monday, 1 February</p><p className="dw">The reception</p></div>
         </div>
-        <button className="vel" onClick={lift} aria-label="Lift the tissue to see the date">
-          <span className="brad" aria-hidden="true" />
-          <span className="vmono" aria-hidden="true">P<i>&amp;</i>A</span>
-        </button>
       </div>
-      <p className="rcp" data-r="">The celebrations continue with our reception on Monday, 1 February.</p>
+      <p className="left" data-r="">{left}</p>
       <SaveDate />
     </section>
   );
