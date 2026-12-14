@@ -30,7 +30,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   renderer.setPixelRatio(dpr);
   renderer.setSize(vw, vh);
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.setClearColor('#DCD2C2');
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 0.92;
@@ -41,6 +41,10 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   const vig = document.createElement('div');
   vig.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 46% 44%,rgba(40,28,14,0) 48%,rgba(40,28,14,.2) 100%)';
   host.appendChild(vig);
+  const dof = document.createElement('div');
+  const m = 'linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 14%,transparent 30%,transparent 70%,rgba(0,0,0,.6) 86%,#000 100%)';
+  dof.style.cssText = `position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(3.5px);backdrop-filter:blur(3.5px);-webkit-mask:${m};mask:${m}`;
+  host.appendChild(dof);
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -67,29 +71,29 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
      Nothing on a real table is perfectly square to the camera: the envelope
      lies a few degrees turned and a touch off centre. The card straightens
      as it lifts, so the page still lands square. */
-  const rz = aspect < 1 ? deg(-4.2) : deg(-3);
-  const rig = new THREE.Group(); rig.rotation.z = rz; rig.position.set(0.015, 0, 0);
+  const rz = aspect < 1 ? deg(-2.4) : deg(-2);
+  const rig = new THREE.Group(); rig.rotation.z = rz; rig.position.set(0.006, 0, 0);
   scene.add(rig);
   const cR = Math.cos(rz), sR = Math.sin(rz);
   const PF = new THREE.Vector3(-sR * cardYOut + rig.position.x, cR * cardYOut, cardZF); // card centre at the end, world
 
   /* ---------------- lights ---------------- */
-  scene.add(new THREE.HemisphereLight('#FFF8EE', '#A89878', 0.5));
+  scene.add(new THREE.HemisphereLight('#FFF8EE', '#B49A74', 0.55));
   const key = new THREE.DirectionalLight('#FFF1DE', 2.2);
   key.position.set(-2.6, 1.3, 2.3);
   key.target.position.set(0, 0.4, 0);
   key.castShadow = true;
   key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
   const sc = key.shadow.camera; sc.left = -2.2; sc.right = 2.2; sc.top = 3.6; sc.bottom = -2.4; sc.near = 0.5; sc.far = 9;
-  key.shadow.intensity = 0.62; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.002; key.shadow.radius = 4;
+  key.shadow.intensity = 0.52; key.shadow.bias = -0.00015; key.shadow.normalBias = 0.001; key.shadow.radius = 9; key.shadow.blurSamples = 16;
   scene.add(key, key.target);
 
   /* ---------------- table ---------------- */
   const ln = linen();
   const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: ln.map, normalMap: ln.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.95 }));
   table.position.z = zTable; table.receiveShadow = true; scene.add(table);
-  const cs = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.5, H * 1.25), new THREE.MeshBasicMaterial({ map: contactShadow(), transparent: true, depthWrite: false }));
-  cs.position.set(0.02, -0.03, zTable + 0.0004); rig.add(cs);
+  const cs = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.36, H * 1.2), new THREE.MeshBasicMaterial({ map: contactShadow(W, H), transparent: true, depthWrite: false }));
+  cs.position.set(0.012, -0.012, zTable + 0.0004); rig.add(cs);
 
   /* ---------------- paper ---------------- */
   const ivory = '#F2EBDD';
@@ -107,6 +111,9 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
       c.quadraticCurveTo(X(0.015), Y(apex), X(0.06), Y(apex - 0.03));
       c.bezierCurveTo(X(0.17), Y(apex - 0.1), X(W / 2 - 0.18), Y(apex - 0.2), X(W / 2 + 0.01), Y(-H / 2 + 0.02));
     };
+    // paper edges catch a little less light than the face
+    alb.save(); alb.strokeStyle = 'rgba(120,96,64,.16)'; alb.lineWidth = 0.006 * px; alb.shadowColor = 'rgba(120,96,64,.25)'; alb.shadowBlur = 0.008 * px;
+    alb.strokeRect(0, 0, W * px, H * px); alb.restore();
     // overlapping bottom flap: raised plateau with a soft edge
     hgt.save(); arch(hgt); hgt.lineTo(X(W / 2 + 0.01), Y(-H / 2 - 0.02)); hgt.lineTo(X(-W / 2 - 0.01), Y(-H / 2 - 0.02)); hgt.closePath();
     hgt.shadowColor = 'rgba(255,255,255,.35)'; hgt.shadowBlur = 0.006 * px; hgt.fillStyle = 'rgba(255,255,255,.35)'; hgt.fill(); hgt.restore();
@@ -290,7 +297,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   /* ---------------- ribbon ---------------- */
   const satinTex = satin();
-  const silk = new THREE.MeshPhysicalMaterial({ map: satinTex, color: '#ffffff', roughness: 0.4, sheen: 0.9, sheenRoughness: 0.32, sheenColor: '#FFF6E6', anisotropy: 0.65, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, envMapIntensity: 1.3 });
+  const silk = new THREE.MeshPhysicalMaterial({ map: satinTex, color: '#ffffff', roughness: 0.3, sheen: 0.7, sheenRoughness: 0.28, sheenColor: '#FFF4E0', anisotropy: 0.85, clearcoat: 0.12, clearcoatRoughness: 0.5, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, envMapIntensity: 1.3 });
   const RW = 0.082;          // band width
   const LW = 0.078;          // loop width
 
@@ -344,11 +351,12 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     new THREE.Vector3(0.105, yb - 0.09, zR + 0.0008),
     new THREE.Vector3(0.16, yb - 0.145, zR + 0.003),
     new THREE.Vector3(0.205, yb - 0.19, zR + 0.0012),
-    new THREE.Vector3(0.3, yb - 0.24, zR + 0.03),
-    new THREE.Vector3(0.62, yb - 0.24, 0.22),
-    new THREE.Vector3(1.15, yb - 0.08, 0.6),
-    new THREE.Vector3(2.0, yb + 0.2, 1.1),
-    new THREE.Vector3(3.6, yb + 0.6, 1.9),
+    new THREE.Vector3(0.3, yb - 0.235, zR + 0.012),
+    new THREE.Vector3(0.52, yb - 0.25, 0.04),
+    new THREE.Vector3(0.82, yb - 0.2, 0.075),
+    new THREE.Vector3(1.25, yb - 0.1, 0.1),
+    new THREE.Vector3(2.0, yb + 0.02, 0.12),
+    new THREE.Vector3(3.6, yb + 0.15, 0.14),
   ], false, 'centripetal');
   const trajN = 500, trajPts = traj.getSpacedPoints(trajN), trajL = traj.getLength();
   // arc-length tables
@@ -429,9 +437,9 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   /* ---------------- camera ---------------- */
   const camera = new THREE.PerspectiveCamera(fov, aspect, 0.05, 60);
-  const tilt0 = deg(aspect < 1 ? 24 : 30);
+  const tilt0 = deg(aspect < 1 ? 27 : 32);
   // fit the whole envelope (plus the bow) with a margin
-  const needW = W * (aspect < 1 ? 1.42 : 1.6), needH = H * 1.46;
+  const needW = W * (aspect < 1 ? 1.24 : 1.5), needH = H * 1.3;
   const d0 = Math.max((needH / 2) / tanH, (needW / 2) / (tanH * aspect)) * 1.0;
   const T0 = new THREE.Vector3(0.02, -0.02 + H * 0.02, 0), T1 = PF.clone();
   S.cam = 0; S.arrive = 1; S.sway = 0;
@@ -478,7 +486,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     .to(S, { cam: 1, duration: 2.25, ease: 'power2.inOut' }, 1.95)
     .to(cardFlat, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 3.75)
     .to(cs.material, { opacity: 0, duration: 0.8 }, 2.6)
-    .to(vig, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, 2.2)
+    .to([vig, dof], { opacity: 0, duration: 1.4, ease: 'sine.inOut' }, 2.0)
     .add(() => { band.visible = false; }, 1.5);
 
   const api = {
@@ -503,7 +511,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
       tl.kill();
       scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (!m) return; Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose && m.dispose(); }); });
       envTex.dispose(); pmrem.dispose(); renderer.dispose();
-      renderer.domElement.remove(); vig.remove();
+      renderer.domElement.remove(); vig.remove(); dof.remove();
     },
     duration: () => tl.duration(),
   };

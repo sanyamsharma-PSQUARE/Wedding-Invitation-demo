@@ -9,7 +9,7 @@ import Opening3D from './components/Opening3D.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Courtyard from './components/Courtyard.jsx';
-import DateDoors from './components/DateDoors.jsx';
+import DateCard from './components/DateCard.jsx';
 import Timeline from './components/Timeline.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Finale from './components/Finale.jsx';
@@ -63,7 +63,7 @@ export default function App() {
         <Hero play={phase === 'open'} />
         <Invitation />
         <Courtyard />
-        <DateDoors />
+        <DateCard />
         <Timeline />
         <Rsvp />
         <Finale />

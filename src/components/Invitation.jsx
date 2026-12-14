@@ -9,7 +9,9 @@ export default function Invitation() {
     if (RM) return;
     document.fonts.ready.then(() => {
       const split = SplitText.create(ref.current.querySelectorAll('[data-fill]'), { type: 'words' });
-      gsap.fromTo(split.words, { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 80%', scrub: 0.6 } });
+      // ink the words in as the text itself crosses the screen: fully written
+      // by the time its last line is in view, before the flower appears
+      gsap.fromTo(split.words, { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: ref.current.querySelector('.wrap'), start: 'top 82%', end: 'bottom 92%', scrub: 0.5 } });
     });
     gsap.from('.inm', { autoAlpha: 0, yPercent: 40, duration: 1.4, stagger: 0.2, ease: 'expo.out', scrollTrigger: { trigger: '.inm', start: 'top 85%', once: true } });
   }, { scope: ref });

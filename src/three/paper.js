@@ -101,28 +101,28 @@ export function ridge(ctx, path, width, amt = 0.5) {
 
 export function linen() {
   const S = 512, c = canvas(S, S), x = c.getContext('2d'), h = canvas(S, S), y = h.getContext('2d');
-  x.fillStyle = '#D9CFBF'; x.fillRect(0, 0, S, S);
+  x.fillStyle = '#DAD0C0'; x.fillRect(0, 0, S, S);
   y.fillStyle = 'rgb(128,128,128)'; y.fillRect(0, 0, S, S);
-  for (let i = 0; i < S; i += 2) {
-    const v = rnd(), w = rnd();
-    x.fillStyle = `rgba(${v < 0.5 ? '255,250,240' : '120,100,72'},${0.02 + rnd() * 0.035})`; x.fillRect(0, i, S, 1);
-    x.fillStyle = `rgba(${w < 0.5 ? '255,250,240' : '120,100,72'},${0.02 + rnd() * 0.03})`; x.fillRect(i, 0, 1, S);
-    y.fillStyle = `rgba(255,255,255,${0.1 + rnd() * 0.15})`; y.fillRect(0, i, S, 1);
-    y.fillStyle = `rgba(0,0,0,${0.08 + rnd() * 0.12})`; y.fillRect(i + 1, 0, 1, S);
+  // threads of uneven thickness and tone, slightly wavering
+  for (let pass = 0; pass < 2; pass++) for (let i = 0; i < S; i += 1.6 + rnd() * 1.6) {
+    const tone = rnd() < 0.5 ? '255,250,242' : '125,104,76', a = 0.015 + rnd() * 0.04, wv = rnd() * 1.2;
+    x.strokeStyle = `rgba(${tone},${a})`; y.strokeStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '0,0,0'},${0.06 + rnd() * 0.1})`;
+    x.lineWidth = y.lineWidth = 0.6 + rnd() * 1.1;
+    for (const ctx of [x, y]) {
+      ctx.beginPath();
+      for (let t = 0; t <= S; t += 32) { const o = Math.sin((t + i * 7) * 0.05) * wv; if (pass) ctx.lineTo(i + o, t); else ctx.lineTo(t, i + o); }
+      ctx.stroke();
+    }
   }
-  for (let i = 0; i < 90; i++) { // a few slubs
-    const px = rnd() * S, py = rnd() * S, l = 6 + rnd() * 18;
-    x.fillStyle = 'rgba(250,244,232,.1)'; x.fillRect(px, py, l, 1);
-    y.fillStyle = 'rgba(255,255,255,.14)'; y.fillRect(px, py, l, 1);
-  }
-  const map = tex(c, true, 8), nrm = tex(normalFrom(h, 1.0), false, 8);
-  [map, nrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14); });
+  for (let i = 0; i < 1800; i++) { const v = rnd() < 0.5 ? 255 : 90; x.fillStyle = `rgba(${v},${v},${v},.025)`; x.fillRect(rnd() * S, rnd() * S, 2, 2); }
+  const map = tex(c, true, 8), nrm = tex(normalFrom(h, 0.9), false, 8);
+  [map, nrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 12); });
   return { map, normalMap: nrm };
 }
 
 export function satin() {
   const c = canvas(256, 64), x = c.getContext('2d');
-  x.fillStyle = '#F4EBD8'; x.fillRect(0, 0, 256, 64);
+  x.fillStyle = '#F6EEDD'; x.fillRect(0, 0, 256, 64);
   for (let i = 0; i < 64; i++) { // lengthwise threads
     x.fillStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '160,140,110'},${0.04 + rnd() * 0.08})`; x.fillRect(0, i, 256, 1);
   }
@@ -132,11 +132,14 @@ export function satin() {
   return t;
 }
 
-export function contactShadow() {
-  const c = canvas(256, 256), x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 20, 128, 128, 128);
-  g.addColorStop(0, 'rgba(60,40,20,.5)'); g.addColorStop(0.55, 'rgba(60,40,20,.2)'); g.addColorStop(1, 'rgba(60,40,20,0)');
-  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
-  const t = tex(c, true); return t;
+// Soft shadow shaped like the envelope: a tight, darker contact line where
+// paper meets cloth, inside a wider, fainter falloff.
+export function contactShadow(wu = 1, hu = 1.4) {
+  const S = 512, c = canvas(S, Math.round(S * (hu * 1.2) / (wu * 1.36))), x = c.getContext('2d');
+  const px = S / (wu * 1.36), w = wu * px, h = hu * px, x0 = (c.width - w) / 2, y0 = (c.height - h) / 2;
+  const box = (grow, blur, a) => { x.save(); x.shadowColor = `rgba(55,38,18,${a})`; x.shadowBlur = blur; x.fillStyle = `rgba(55,38,18,${a})`; x.fillRect(x0 - grow, y0 - grow, w + grow * 2, h + grow * 2); x.restore(); };
+  box(4, 40, 0.16); box(1, 10, 0.28); box(0, 3, 0.35);
+  return tex(c, true);
 }
 
 export function loadImage(src) {
