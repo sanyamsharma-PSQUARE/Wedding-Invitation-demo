@@ -9,7 +9,7 @@ import Envelope from './components/Envelope.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Courtyard from './components/Courtyard.jsx';
-import PressDate from './components/PressDate.jsx';
+import ScratchDate from './components/ScratchDate.jsx';
 import Countdown from './components/Countdown.jsx';
 import Timeline from './components/Timeline.jsx';
 import Rsvp from './components/Rsvp.jsx';
@@ -58,7 +58,7 @@ export default function App() {
         <Hero play={phase === 'open'} />
         <Invitation />
         <Courtyard />
-        <PressDate />
+        <ScratchDate />
         <Countdown />
         <Timeline />
         <Rsvp />

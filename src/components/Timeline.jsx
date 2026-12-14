@@ -11,7 +11,8 @@ function Event({ f, open, onToggle }) {
       <span className="node" aria-hidden="true" />
       <p className="when">{f.day}, {f.date} {f.month}</p>
       <h3 className="nm2">{f.name}</h3>
-      <p className="meta">{f.time}<br />{f.venue}</p>
+      <p className="tm3">{f.time}</p>
+      <p className="meta">{f.venue}</p>
       <button className="more" aria-expanded={open} onClick={onToggle}>
         {open ? 'Close details' : 'View details'}
         <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5L6 8.5L10 4.5" /></svg>
@@ -23,7 +24,7 @@ function Event({ f, open, onToggle }) {
             <div><dt>Attire</dt><dd>{f.dress}</dd></div>
           </dl>
           {f.schedule && (
-            <ol className="sch2">{f.schedule.map(([t, e]) => <li key={t}><span>{t}</span>{e}</li>)}</ol>
+            <ol className="sch2">{f.schedule.map(([t, e]) => <li key={t}><span>{t}</span><em>{e}</em></li>)}</ol>
           )}
           {f.note && <p className="nt">{f.note}</p>}
           <div className="acts2">

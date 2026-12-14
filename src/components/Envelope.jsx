@@ -2,9 +2,11 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, ScrollTrigger, RM, haptic } from '../lib/gsap.js';
 
-/* The whole screen is the envelope: a painted haveli printed on cotton paper,
-   tied with ivory silk and a pearl wax seal pressed into the knot. Tap: the seal cracks, it lifts away, the ribbon
-   slides off, the flap opens toward you and the envelope draws down. */
+/* A real envelope resting on linen: painted haveli printed on cotton paper,
+   tied with one continuous ivory silk ribbon, with a bow and pearl wax seal
+   on the knot. Touch the seal: the bow and seal are lifted off, the ribbon
+   is pulled away, the flap swings open on its hinge, the card slides out
+   and becomes the page. Nothing fades or breaks; everything moves. */
 export default function Envelope({ active, onOpen, onGone }) {
   const ref = useRef(null);
   const opened = useRef(false);
@@ -12,12 +14,8 @@ export default function Envelope({ active, onOpen, onGone }) {
   const { contextSafe } = useGSAP(() => {
     if (!active || RM) return;
     gsap.timeline()
-      .from('.pe .body', { scale: 1.08, duration: 2.4, ease: 'power2.out' }, 0)
-      .from('.rib.v', { scaleY: 0, transformOrigin: '50% 0%', duration: 1.1, ease: 'power3.inOut' }, 0.2)
-      .from('.rib.h', { scaleX: 0, transformOrigin: '0% 50%', duration: 1.1, ease: 'power3.inOut' }, 0.4)
-      .from('.bow', { autoAlpha: 0, scale: 0.8, y: -20, duration: 1.2, ease: 'back.out(1.6)' }, 1)
-      .from('.pe .hint', { autoAlpha: 0, y: 10, duration: 0.8 }, 1.6);
-    gsap.to('.bow', { rotation: 1.5, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 2.2, transformOrigin: '50% 30%' });
+      .fromTo('.e3', { y: 36, scale: 0.97, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 1.4, ease: 'power3.out' })
+      .fromTo('.e3-top,.e3-hint', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power2.out' }, 0.7);
   }, { scope: ref, dependencies: [active] });
 
   const open = contextSafe((fast) => {
@@ -30,40 +28,64 @@ export default function Envelope({ active, onOpen, onGone }) {
       return;
     }
     haptic(12);
-    gsap.killTweensOf('.bow');
+    const card = stage.querySelector('.e3-card');
     gsap.timeline({ defaults: { ease: 'power3.inOut' } })
-      .to('.pe .hint,.pe .sSkip', { autoAlpha: 0, duration: 0.3 }, 0)
-      .to('.bow', { scale: 1.04, duration: 0.2, ease: 'power2.out' }, 0)
+      .to('.e3-top,.e3-hint,.e3-skip', { autoAlpha: 0, duration: 0.3 }, 0)
+      // bow and seal are lifted as one object: toward the camera first
+      // (larger, shadow widening and softening), then drawn up and away
+      .to('.e3-knot', { scale: 1.12, y: -14, rotation: -3, filter: 'drop-shadow(0px 28px 22px rgba(50,30,10,0.26))', duration: 0.55, ease: 'power2.out' }, 0.05)
+      .to('.e3-knot', { x: '40vw', y: '-100vh', rotation: 16, duration: 1, ease: 'power2.in' }, 0.55)
+      // the ribbon is pulled out from under the envelope, fully off screen
+      .to('.e3-rib.v', { y: '115vh', duration: 1.05, ease: 'power3.in' }, 0.75)
+      .to('.e3-rib.h', { x: '115vw', duration: 1.05, ease: 'power3.in' }, 0.85)
+      // the envelope tips slightly toward the guest while the flap swings open
+      .to('.e3', { rotationX: 7, y: -6, duration: 1.4, ease: 'sine.inOut' }, 1.2)
+      .to('.e3-flap', { rotationX: 178, duration: 1.35, ease: 'power2.inOut' }, 1.6)
+      .to('.e3-fshadow', { scaleY: 0.2, opacity: 0, transformOrigin: '50% 0%', duration: 0.7, ease: 'power1.in' }, 1.6)
+      .to('.e3-flap .shade', { opacity: 1, duration: 0.7, ease: 'power1.in' }, 1.6)
+      .set('.e3-flap', { zIndex: 0 }, 2.28)
+      // the card slides up out of the pocket
+      .to(card, { yPercent: -62, duration: 1.4, ease: 'power2.inOut' }, 2.5)
+      .to('.e3', { rotationX: 0, y: 0, duration: 1.2, ease: 'sine.inOut' }, 2.6)
       .add(() => {
-        const r = stage.querySelector('.knot').getBoundingClientRect();
-        stage.querySelectorAll('.kh').forEach((h) => Object.assign(h.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, visibility: 'visible' }));
-        stage.querySelector('.knot').style.visibility = 'hidden';
-      }, 0.2)
-      .to('.kh.a', { x: -24, y: 70, rotation: -26, autoAlpha: 0, duration: 1, ease: 'power2.in' }, 0.22)
-      .to('.kh.b', { x: 24, y: 76, rotation: 22, autoAlpha: 0, duration: 1, ease: 'power2.in' }, 0.22)
-      .to('.bow', { y: '-60vh', rotation: -14, autoAlpha: 0, duration: 1.1, ease: 'power3.in' }, 0.25)
-      .to('.rib.h', { xPercent: 105, duration: 1.1 }, 0.5)
-      .to('.rib.v', { yPercent: 105, duration: 1.1 }, 0.6)
-      .to('.flapw', { rotationX: 172, duration: 1.4, ease: 'power2.inOut' }, 1.2)
-      .set('.flapw', { zIndex: 1 }, 1.9)
-      .add(onOpen, 2.4)
-      .to(stage, { yPercent: 100, duration: 1.5, ease: 'power3.inOut' }, 2.5)
-      .add(() => { onGone(); ScrollTrigger.refresh(); });
+        const r = card.getBoundingClientRect();
+        const s = Math.max(innerWidth / r.width, innerHeight / r.height);
+        gsap.set(card, { zIndex: 9 });
+        gsap.timeline()
+          .to('.e3-pocket,.e3-back,.e3-flap,.e3-shadow,.e3-fshadow', { y: '+=100vh', duration: 1.2, ease: 'power2.in' }, 0)
+          .to(card, { x: `+=${innerWidth / 2 - (r.left + r.width / 2)}`, y: `+=${innerHeight / 2 - (r.top + r.height / 2)}`, scale: s, borderRadius: 0, duration: 1.6, ease: 'expo.inOut' }, 0.1)
+          .to(stage, { backgroundColor: '#F6F0E6', duration: 1, ease: 'sine.inOut' }, 0.6)
+          .add(onOpen, 1.5)
+          .to(stage, { autoAlpha: 0, duration: 0.8, ease: 'sine.inOut', onComplete: () => { onGone(); ScrollTrigger.refresh(); } }, 1.65);
+      }, 3.85);
   });
 
   return (
-    <div id="stage" className="pe" ref={ref} aria-label="Sealed invitation">
-      <div className="body" />
-      <div className="pocket" />
-      <div className="flapw"><div className="f ff"><i /></div><div className="f fb" /></div>
-      <i className="rib v" /><i className="rib h" />
-      <button className="bow" onClick={() => open()} aria-label="Break the seal and open the invitation">
-        <img src="art/bow.webp" alt="" draggable="false" />
-        <span className="knot"><img src="art/pseal.webp" alt="" draggable="false" /><i className="sheen" /></span>
-      </button>
-      <span className="kh a"><img src="art/pseal.webp" alt="" /></span><span className="kh b"><img src="art/pseal.webp" alt="" /></span>
-      <button className="sSkip" onClick={() => open(true)}>Skip</button>
-      <div className="hint">Touch the seal to open</div>
+    <div id="stage" className="e3-stage" ref={ref} aria-label="Sealed invitation">
+      <div className="e3-top"><span className="lab">An invitation</span><p>for you and your family</p></div>
+      <div className="e3">
+        <div className="e3-shadow" />
+        <div className="e3-back" />
+        <div className="e3-card">
+          <div className="e3-cardart" />
+          <div className="e3-cardtx">
+            <span className="lab">Together with their families</span>
+            <p className="n">Prabhsimran<span>&amp;</span>Aarzoo</p>
+          </div>
+        </div>
+        <div className="e3-pocket"><i className="l" /><i className="r" /><i className="b" /></div>
+        <div className="e3-fshadow" />
+        <div className="e3-flap"><div className="f fr"><i /><b className="shade" /></div><div className="f bk" /></div>
+        <i className="e3-rib h" /><i className="e3-rib v" />
+        <div className="e3-knot">
+          <img className="e3-bow" src="art/bow.webp" alt="" draggable="false" />
+          <button className="e3-seal" onClick={() => open()} aria-label="Open the invitation">
+            <img src="art/pseal.webp" alt="" draggable="false" /><i className="sheen" />
+          </button>
+        </div>
+      </div>
+      <button className="e3-skip" onClick={() => open(true)}>Skip</button>
+      <div className="e3-hint"><span className="lab">Touch the seal to open</span></div>
     </div>
   );
 }
