@@ -9,8 +9,7 @@ import Opening3D from './components/Opening3D.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Courtyard from './components/Courtyard.jsx';
-import ScratchDate from './components/ScratchDate.jsx';
-import Countdown from './components/Countdown.jsx';
+import DateDoors from './components/DateDoors.jsx';
 import Timeline from './components/Timeline.jsx';
 import Rsvp from './components/Rsvp.jsx';
 import Finale from './components/Finale.jsx';
@@ -35,13 +34,19 @@ export default function App() {
     if (RM) { gsap.set('[data-r]', { autoAlpha: 1 }); return; }
     gsap.utils.toArray('[data-r]').forEach((el) => {
       if (el.closest('#hero')) return;
-      gsap.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      gsap.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+    // ornamental rules draw out from their centre
+    gsap.utils.toArray('main svg.rule').forEach((el) => {
+      if (el.closest('#hero') || el.closest('.dblk')) return;
+      gsap.from(el, { scaleX: 0, autoAlpha: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
     document.fonts.ready.then(() => {
       gsap.utils.toArray('[data-split]').forEach((el) => {
+        // headings rise line by line from behind a mask, like type set into place
         SplitText.create(el, {
-          type: 'lines', autoSplit: true,
-          onSplit: (s) => gsap.from(s.lines, { autoAlpha: 0, y: 12, filter: 'blur(5px)', duration: 1, ease: 'power3.out', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
+          type: 'lines', mask: 'lines', autoSplit: true,
+          onSplit: (s) => gsap.from(s.lines, { yPercent: 108, duration: 1.15, ease: 'expo.out', stagger: 0.09, scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
         });
       });
       ScrollTrigger.refresh();
@@ -58,8 +63,7 @@ export default function App() {
         <Hero play={phase === 'open'} />
         <Invitation />
         <Courtyard />
-        <ScratchDate />
-        <Countdown />
+        <DateDoors />
         <Timeline />
         <Rsvp />
         <Finale />

@@ -61,7 +61,7 @@ export default function Timeline() {
 
   return (
     <section className="sec tls" id="functions" ref={ref}>
-      <div className="hd"><span className="lab" data-r="">The celebrations</span><h2 data-split="">Five days of joy</h2><p data-r="">29 January to 1 February 2027</p></div>
+      <div className="hd"><h2 data-split="">Five days of joy</h2><p data-r="">29 January to 1 February 2027</p></div>
       <div className="tl2">
         <span className="rail2" aria-hidden="true"><i className="rfill" /></span>
         <svg className="ptr" viewBox="0 0 24 22" aria-hidden="true"><path d={HEART} /></svg>

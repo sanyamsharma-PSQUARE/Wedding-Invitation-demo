@@ -37,6 +37,11 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   host.appendChild(renderer.domElement);
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
 
+  // soft fall-off of the light toward the corners, like a single window
+  const vig = document.createElement('div');
+  vig.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 85% at 46% 44%,rgba(40,28,14,0) 48%,rgba(40,28,14,.2) 100%)';
+  host.appendChild(vig);
+
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -58,6 +63,16 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   const cardZF = 0.42;                          // lifted height
   const camDF = (Hc / 2) / tanH;                // distance at which the card fills the screen
 
+  /* ---------------- placement ----------------
+     Nothing on a real table is perfectly square to the camera: the envelope
+     lies a few degrees turned and a touch off centre. The card straightens
+     as it lifts, so the page still lands square. */
+  const rz = aspect < 1 ? deg(-4.2) : deg(-3);
+  const rig = new THREE.Group(); rig.rotation.z = rz; rig.position.set(0.015, 0, 0);
+  scene.add(rig);
+  const cR = Math.cos(rz), sR = Math.sin(rz);
+  const PF = new THREE.Vector3(-sR * cardYOut + rig.position.x, cR * cardYOut, cardZF); // card centre at the end, world
+
   /* ---------------- lights ---------------- */
   scene.add(new THREE.HemisphereLight('#FFF8EE', '#A89878', 0.5));
   const key = new THREE.DirectionalLight('#FFF1DE', 2.2);
@@ -74,7 +89,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   const table = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: ln.map, normalMap: ln.normalMap, normalScale: new THREE.Vector2(0.6, 0.6), roughness: 0.95 }));
   table.position.z = zTable; table.receiveShadow = true; scene.add(table);
   const cs = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.5, H * 1.25), new THREE.MeshBasicMaterial({ map: contactShadow(), transparent: true, depthWrite: false }));
-  cs.position.set(0.02, -0.03, zTable + 0.0004); scene.add(cs);
+  cs.position.set(0.02, -0.03, zTable + 0.0004); rig.add(cs);
 
   /* ---------------- paper ---------------- */
   const ivory = '#F2EBDD';
@@ -139,7 +154,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   const env = new THREE.Group();
   env.add(base, pocket, pocketFoil);
-  scene.add(env);
+  rig.add(env);
 
   /* ---------------- flap (bendable) ---------------- */
   const flapTex = paperSheet(W, fd, small ? 640 : 900, ivory, ({ alb, hgt, foil, px }) => {
@@ -173,7 +188,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   const flapGold = gold.clone(); flapGold.alphaMap = flapTex.foilMap;
   const flapA = new THREE.Mesh(flapGeo, flapFront), flapB = new THREE.Mesh(flapGeo, flapLiner), flapC = new THREE.Mesh(flapGeo, flapGold);
   flapA.castShadow = flapB.castShadow = true; flapA.receiveShadow = flapB.receiveShadow = true;
-  scene.add(flapA, flapB, flapC);
+  rig.add(flapA, flapB, flapC);
 
   // paint the liners (flap inside + envelope inside) once the painting is in
   loadImage('art/env.webp').then((img) => {
@@ -231,7 +246,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   sealMesh.position.z = 0.0022; sealMesh.castShadow = true;
   const sealBody = new THREE.Mesh(new THREE.CylinderGeometry(sealD * 0.43, sealD * 0.46, 0.004, 40), new THREE.MeshStandardMaterial({ color: '#EEE6D8', roughness: 0.4 }));
   sealBody.rotation.x = Math.PI / 2; sealBody.position.z = 0.0001; sealBody.castShadow = true;
-  seal.add(sealBody, sealMesh); scene.add(seal);
+  seal.add(sealBody, sealMesh); rig.add(seal);
   updateFlap();
 
   /* ---------------- card ---------------- */
@@ -242,7 +257,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   const cardFlat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthFunc: THREE.LessEqualDepth, toneMapped: false });
   const card = new THREE.Mesh(cardGeo, cardLit), cardTop = new THREE.Mesh(cardGeo, cardFlat);
   card.castShadow = true; card.receiveShadow = true; cardTop.renderOrder = 2;
-  scene.add(card, cardTop);
+  rig.add(card, cardTop);
   let cardReady = heroCanvas(vw, vh, dpr).then((c) => {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
@@ -257,6 +272,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     const zl = THREE.MathUtils.lerp(cardZ0, cardZF, lift);
     for (let i = 0; i < p.length; i += 3) {
       const x = cbase[i], v = cbase[i + 1];
+      const fxl = x * cR + v * sR, fyl = cardYOut - x * sR + v * cR; // final pose, in the rig's frame
       let y = cy + v, z = cardZ0;
       const s = y - mouth;
       if (s > 0 && bendA > 0) { // bows up over the open flap, rounding into the bend
@@ -264,7 +280,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
         z += Math.tan(bendA) * (s < r0 ? s * s / (2 * r0) : s - r0 / 2);
       }
       // lift: blend toward the flat final pose
-      p[i] = x; p[i + 1] = y; p[i + 2] = THREE.MathUtils.lerp(z, zl, lift);
+      p[i] = THREE.MathUtils.lerp(x, fxl, lift); p[i + 1] = THREE.MathUtils.lerp(y, fyl, lift); p[i + 2] = THREE.MathUtils.lerp(z, zl, lift);
     }
     cardGeo.attributes.position.needsUpdate = true;
     cardGeo.computeVertexNormals();
@@ -288,15 +304,18 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     m.userData.n = n;
     return m;
   }
-  function setStrip(m, pts, wd, width, uOff = 0, notch = 0) {
+  const _t = new THREE.Vector3(), _n = new THREE.Vector3();
+  function setStrip(m, pts, wd, width, uOff = 0, notch = 0, crown = 0.0012) {
     const g = m.geometry, pos = g.attributes.position.array, uv = g.attributes.uv.array, n = m.userData.n;
     let acc = 0;
     for (let i = 0; i <= n; i++) {
       const p = pts[i], w = wd[i], ww = (typeof width === 'function' ? width(i / n) : width) / 2;
       if (i) acc += p.distanceTo(pts[i - 1]);
+      _t.subVectors(pts[Math.min(n, i + 1)], pts[Math.max(0, i - 1)]);
+      _n.crossVectors(_t, w); if (_n.lengthSq() > 1e-12) _n.normalize();
       for (let j = 0; j < 3; j++) {
-        const o = (j - 1) * ww, k = (i * 3 + j) * 3;
-        let px = p.x + w.x * o, py = p.y + w.y * o, pz = p.z + w.z * o;
+        const o = (j - 1) * ww, k = (i * 3 + j) * 3, c = j === 1 ? crown * Math.min(1, ww / 0.02) : 0; // satin rounds over its width
+        let px = p.x + w.x * o + _n.x * c, py = p.y + w.y * o + _n.y * c, pz = p.z + w.z * o + _n.z * c;
         if (notch && i === n && j === 1) { const t = p.clone().sub(pts[i - 1]).normalize(); px -= t.x * notch; py -= t.y * notch; pz -= t.z * notch; }
         pos[k] = px; pos[k + 1] = py; pos[k + 2] = pz;
         uv[(i * 3 + j) * 2] = (acc + uOff) / 0.3; uv[(i * 3 + j) * 2 + 1] = j / 2;
@@ -321,9 +340,10 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   // lifting off toward the camera and out of frame
   const traj = new THREE.CatmullRomCurve3([
     K.clone(),
-    new THREE.Vector3(0.05, yb - 0.035, zR + 0.0016),
-    new THREE.Vector3(0.12, yb - 0.1, zR + 0.0012),
-    new THREE.Vector3(0.19, yb - 0.17, zR + 0.001),
+    new THREE.Vector3(0.05, yb - 0.035, zR + 0.0022),
+    new THREE.Vector3(0.105, yb - 0.09, zR + 0.0008),
+    new THREE.Vector3(0.16, yb - 0.145, zR + 0.003),
+    new THREE.Vector3(0.205, yb - 0.19, zR + 0.0012),
     new THREE.Vector3(0.3, yb - 0.24, zR + 0.03),
     new THREE.Vector3(0.62, yb - 0.24, 0.22),
     new THREE.Vector3(1.15, yb - 0.08, 0.6),
@@ -334,7 +354,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   // arc-length tables
   const pathS = [0]; for (let i = 1; i < path.length; i++) pathS.push(pathS[i - 1] + path[i].distanceTo(path[i - 1]));
   const Lp = pathS[pathS.length - 1];
-  const tailLen = 0.27;                        // resting right tail
+  const tailLen = 0.3;                         // resting right tail
   const Ltot = Lp + tailLen;
   const yAxis = new THREE.Vector3(0, 1, 0), zAxis = new THREE.Vector3(0, 0, 1);
   function along(q, out, wout) {
@@ -360,22 +380,25 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     for (let i = 0; i <= NB; i++) along(i / NB * Ltot + S.pull, bp[i], bw[i]);
     setStrip(band, bp, bw, RW, S.pull, 0.032);
   }
-  scene.add(band);
+  rig.add(band);
 
   // Bow: two loops and a left tail around a knot; collapsing = untying.
-  const bow = new THREE.Group(); bow.position.copy(K); scene.add(bow);
-  const loopCurve = (dir) => {
+  const bow = new THREE.Group(); bow.position.copy(K); rig.add(bow);
+  const loopCurve = (dir, sc = 1) => {
     const u = new THREE.Vector3(Math.cos(dir), Math.sin(dir), 0);
-    const P = (a, z) => u.clone().multiplyScalar(a).setZ(z);
+    const P = (a, z) => u.clone().multiplyScalar(a * sc).setZ(z * sc);
     return new THREE.CatmullRomCurve3([P(0.0, 0.005), P(0.06, 0.036), P(0.14, 0.056), P(0.21, 0.048), P(0.24, 0.022), P(0.215, 0.005), P(0.13, 0.002), P(0.05, 0.0015), P(0.006, 0.002)], false, 'centripetal');
   };
-  const loops = [deg(166), deg(14)].map((d) => ({ curve: loopCurve(d), dir: d, mesh: strip(60) }));
+  const loops = [[deg(163), 1.06], [deg(16), 0.97]].map(([d, sc]) => ({ curve: loopCurve(d, sc), dir: d, mesh: strip(64) }));
   const tailCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 0.003), new THREE.Vector3(-0.05, -0.035, 0.0016), new THREE.Vector3(-0.12, -0.1, 0.0012), new THREE.Vector3(-0.19, -0.17, 0.001), new THREE.Vector3(-0.22, -0.215, 0.001),
+    new THREE.Vector3(0, 0, 0.003), new THREE.Vector3(-0.05, -0.035, 0.0022), new THREE.Vector3(-0.1, -0.085, 0.0008), new THREE.Vector3(-0.155, -0.14, 0.003), new THREE.Vector3(-0.2, -0.185, 0.0012), new THREE.Vector3(-0.232, -0.22, 0.0052),
   ]);
   const tailMesh = strip(40);
-  const knot = new THREE.Mesh(new THREE.CapsuleGeometry(0.034, 0.034, 6, 16), silk);
-  knot.rotation.z = Math.PI / 2; knot.scale.set(1, 1, 0.42); knot.position.z = 0.006; knot.castShadow = true;
+  const knot = new THREE.Group(); knot.position.z = 0.002;
+  { const cuff = strip(24), pts = [], wd = [];
+    for (let i = 0; i <= 24; i++) { const a = deg(-115 + 230 * i / 24); pts.push(new THREE.Vector3(0, Math.sin(a) * 0.04, Math.cos(a) * 0.0135)); wd.push(new THREE.Vector3(1, 0, 0)); }
+    setStrip(cuff, pts, wd, (t) => 0.05 * (0.86 + 0.14 * Math.sin(Math.PI * t)), 0, 0, 0.003);
+    knot.add(cuff); }
   bow.add(knot, tailMesh, ...loops.map((l) => l.mesh));
   S.untie = 0;
   function updateBow() {
@@ -388,7 +411,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
         p.multiplyScalar(Math.max(0.0001, k)); p.z = Math.max(p.z, 0.0012);
         pts.push(p); wd.push(w);
       }
-      setStrip(l.mesh, pts, wd, (t) => LW * (0.5 + 0.5 * Math.sin(Math.PI * t)) * (0.5 + 0.5 * k));
+      setStrip(l.mesh, pts, wd, (t) => LW * (0.38 + 0.62 * Math.pow(Math.sin(Math.PI * t), 0.6)) * (0.5 + 0.5 * k), 0, 0, 0.004);
     });
     { // left tail is drawn into the knot
       const n = tailMesh.userData.n, pts = [], wd = [], len = Math.max(0.0001, k);
@@ -399,7 +422,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
       setStrip(tailMesh, pts, wd, RW * 0.92, 0, k > 0.2 ? 0.03 : 0);
     }
     const ks = Math.max(0.001, 1 - ss(0.55, 1, u));
-    knot.scale.set(ks, ks, 0.42 * ks);
+    knot.scale.set(ks, ks, ks);
     bow.visible = u < 0.999;
   }
   updateBow(); updateBand();
@@ -410,7 +433,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   // fit the whole envelope (plus the bow) with a margin
   const needW = W * (aspect < 1 ? 1.42 : 1.6), needH = H * 1.46;
   const d0 = Math.max((needH / 2) / tanH, (needW / 2) / (tanH * aspect)) * 1.0;
-  const T0 = new THREE.Vector3(0, -0.02 + H * 0.02, 0), T1 = new THREE.Vector3(0, cardYOut, cardZF);
+  const T0 = new THREE.Vector3(0.02, -0.02 + H * 0.02, 0), T1 = PF.clone();
   S.cam = 0; S.arrive = 1; S.sway = 0;
   const tgt = new THREE.Vector3();
   function updateCamera(time) {
@@ -418,7 +441,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     tgt.lerpVectors(T0, T1, e);
     const tilt = THREE.MathUtils.lerp(tilt0, 0, e);
     const dist = THREE.MathUtils.lerp(d0 * (1 + 0.14 * (1 - S.arrive)), camDF, e);
-    const sway = (1 - e) * (0.012 * Math.sin(time * 0.35) + deg(6) * (1 - S.arrive));
+    const sway = (1 - e) * (deg(-5) + 0.012 * Math.sin(time * 0.35) + deg(6) * (1 - S.arrive));
     const tl = tilt + (1 - e) * 0.008 * Math.sin(time * 0.27 + 1);
     camera.position.set(tgt.x + Math.sin(sway) * Math.sin(tl) * dist, tgt.y - Math.cos(sway) * Math.sin(tl) * dist, tgt.z + Math.cos(tl) * dist);
     camera.up.set(0, 1, 0);
@@ -455,6 +478,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     .to(S, { cam: 1, duration: 2.25, ease: 'power2.inOut' }, 1.95)
     .to(cardFlat, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 3.75)
     .to(cs.material, { opacity: 0, duration: 0.8 }, 2.6)
+    .to(vig, { opacity: 0, duration: 1.6, ease: 'sine.inOut' }, 2.2)
     .add(() => { band.visible = false; }, 1.5);
 
   const api = {
@@ -479,7 +503,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
       tl.kill();
       scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach((m) => { if (!m) return; Object.values(m).forEach((v) => v && v.isTexture && v.dispose()); m.dispose && m.dispose(); }); });
       envTex.dispose(); pmrem.dispose(); renderer.dispose();
-      renderer.domElement.remove();
+      renderer.domElement.remove(); vig.remove();
     },
     duration: () => tl.duration(),
   };

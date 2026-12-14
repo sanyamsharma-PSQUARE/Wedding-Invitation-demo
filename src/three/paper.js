@@ -110,19 +110,19 @@ export function linen() {
     y.fillStyle = `rgba(255,255,255,${0.1 + rnd() * 0.15})`; y.fillRect(0, i, S, 1);
     y.fillStyle = `rgba(0,0,0,${0.08 + rnd() * 0.12})`; y.fillRect(i + 1, 0, 1, S);
   }
-  for (let i = 0; i < 260; i++) { // slubs
-    const px = rnd() * S, py = rnd() * S, l = 8 + rnd() * 30;
-    x.fillStyle = 'rgba(250,244,232,.22)'; x.fillRect(px, py, l, 1.2);
-    y.fillStyle = 'rgba(255,255,255,.25)'; y.fillRect(px, py, l, 1.4);
+  for (let i = 0; i < 90; i++) { // a few slubs
+    const px = rnd() * S, py = rnd() * S, l = 6 + rnd() * 18;
+    x.fillStyle = 'rgba(250,244,232,.1)'; x.fillRect(px, py, l, 1);
+    y.fillStyle = 'rgba(255,255,255,.14)'; y.fillRect(px, py, l, 1);
   }
-  const map = tex(c, true, 8), nrm = tex(normalFrom(h, 1.4), false, 8);
+  const map = tex(c, true, 8), nrm = tex(normalFrom(h, 1.0), false, 8);
   [map, nrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(14, 14); });
   return { map, normalMap: nrm };
 }
 
 export function satin() {
   const c = canvas(256, 64), x = c.getContext('2d');
-  x.fillStyle = '#EFE4CD'; x.fillRect(0, 0, 256, 64);
+  x.fillStyle = '#F4EBD8'; x.fillRect(0, 0, 256, 64);
   for (let i = 0; i < 64; i++) { // lengthwise threads
     x.fillStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '160,140,110'},${0.04 + rnd() * 0.08})`; x.fillRect(0, i, 256, 1);
   }

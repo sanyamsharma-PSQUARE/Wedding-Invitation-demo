@@ -6,7 +6,7 @@ export default function Finale() {
   const ref = useRef(null);
   useGSAP(() => {
     gsap.fromTo('.pf .bg', { yPercent: -4 }, { yPercent: 2, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    if (!RM) gsap.from('.pf .tx > *', { autoAlpha: 0, y: 14, filter: 'blur(6px)', duration: 1.4, stagger: 0.18, ease: 'power3.out', scrollTrigger: { trigger: ref.current, start: 'top 60%', once: true } });
+    if (!RM) gsap.from('.pf .tx > *', { autoAlpha: 0, y: 18, duration: 1.4, stagger: 0.18, ease: 'power3.out', scrollTrigger: { trigger: ref.current, start: 'top 60%', once: true } });
   }, { scope: ref });
   return (
     <footer className="pf" id="fin" ref={ref}>

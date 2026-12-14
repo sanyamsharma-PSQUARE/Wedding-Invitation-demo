@@ -73,7 +73,7 @@ export default function Rsvp() {
   const first = done?.name?.split(' ')[0];
   return (
     <section className={`sec rsvp${done ? ' done' : ''}`} id="rsvp" ref={ref}>
-      <div className="hd"><span className="lab" data-r="">Kindly respond</span><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
+      <div className="hd"><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
       {!done && (
         <form className="form" noValidate onSubmit={submit}>
           <p className="fh">Kindly reply</p>

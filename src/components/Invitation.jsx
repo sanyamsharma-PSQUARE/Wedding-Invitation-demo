@@ -11,7 +11,7 @@ export default function Invitation() {
       const split = SplitText.create(ref.current.querySelectorAll('[data-fill]'), { type: 'words' });
       gsap.fromTo(split.words, { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.12, scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 80%', scrub: 0.6 } });
     });
-    gsap.from('.inm', { autoAlpha: 0, y: 12, filter: 'blur(6px)', duration: 1.4, stagger: 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.inm', start: 'top 85%', once: true } });
+    gsap.from('.inm', { autoAlpha: 0, yPercent: 40, duration: 1.4, stagger: 0.2, ease: 'expo.out', scrollTrigger: { trigger: '.inm', start: 'top 85%', once: true } });
   }, { scope: ref });
   return (
     <section className="pw2" ref={ref}>
