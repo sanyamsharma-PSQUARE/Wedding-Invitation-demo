@@ -20,8 +20,7 @@ export default function Hero({ play }) {
         <span className="lab">Together with their families</span>
         <h1 className="nm"><span className="w">Prabhsimran</span><span className="amp">&amp;</span><span className="w">Aarzoo</span></h1>
         <svg className="rule" viewBox="0 0 200 20" aria-hidden="true"><use href="#rule" /></svg>
-        <div className="dt">31 . 01 . 2027</div>
-        <div className="pl">Chandigarh</div>
+        <p className="inv">invite you to celebrate<br />their wedding</p>
       </div>
     </section>
   );

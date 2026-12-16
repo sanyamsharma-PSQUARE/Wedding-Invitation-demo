@@ -29,7 +29,7 @@ export default function DateCard() {
       .fromTo('.dcrd .vig img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
       .from('.dcrd .dd', { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.6)
       .from('.dcrd .dnum span', { yPercent: 105, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, 0.7)
-      .from('.dcrd .dmy, .dcrd .dw', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.95)
+      .from('.dcrd .dmy, .dcrd > .dw', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 0.95)
       .from('.dcrd .rule', { scaleX: 0, duration: 1, ease: 'expo.out' }, 1.15)
       .from('.dcrd .rc > *', { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.1, ease: 'power3.out' }, 1.3);
   }, { scope: ref });

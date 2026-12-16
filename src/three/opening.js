@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { gsap } from 'gsap';
-import { paperSheet, ridge, linen, satin, contactShadow, loadImage, drawCover } from './paper.js';
+import { paperSheet, ridge, linen, satin, contactShadow, loadImage, drawCover, cardNormal } from './paper.js';
 import { heroCanvas } from './cardTexture.js';
+import { makeSeal } from './seal.js';
 
 /* The opening, as one continuous piece of physical motion.
 
@@ -97,7 +98,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   /* ---------------- paper ---------------- */
   const ivory = '#F2EBDD';
-  const gold = new THREE.MeshStandardMaterial({ color: '#A88B55', metalness: 0.78, roughness: 0.33, envMapIntensity: 2.1, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const gold = new THREE.MeshStandardMaterial({ color: '#96773F', metalness: 0.62, roughness: 0.36, envMapIntensity: 1.8, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 
   // pocket (front of the envelope, below the flap) with the bottom flap's
   // ogee overlap in blind emboss and the guest line in gold foil
@@ -125,17 +126,16 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     // guest line, foil-stamped (pressed slightly into the paper)
     // guest line sits in the open field between the seal and the bottom flap
     const top = H / 2 - fd - 0.12, bot = apex + 0.03;
-    const fs = Math.min(0.098, (top - bot) * 0.42) * px, gy = Y((top + bot) / 2 + 0.01);
-    [hgt, foil].forEach((c, i) => {
-      c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
+    const fs = Math.min(0.112, (top - bot) * 0.44) * px, gy = Y((top + bot) / 2 + 0.01);
+    { // addressed by hand, in sepia ink
+      const c = alb; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
       c.font = `400 ${fs}px "Pinyon Script", cursive`;
-      c.fillStyle = i === 0 ? 'rgba(0,0,0,.35)' : '#fff';
+      const tw = c.measureText('For you & your family').width, maxW = 0.74 * W * px;
+      if (tw > maxW) c.font = `400 ${fs * maxW / tw}px "Pinyon Script", cursive`;
+      c.fillStyle = 'rgba(74,54,34,.9)';
       c.fillText('For you & your family', X(0), gy);
-      c.fillRect(X(-0.11), gy + fs * 0.85, 0.22 * px, Math.max(1, 0.0022 * px));
-      c.translate(X(0), gy + fs * 0.85 + 0.001 * px); c.rotate(Math.PI / 4);
-      const d = 0.014 * px; c.fillRect(-d / 2, -d / 2, d, d);
       c.restore();
-    });
+    }
   });
   const pocketMat = new THREE.MeshStandardMaterial({ map: pocketTex.map, normalMap: pocketTex.normalMap, normalScale: new THREE.Vector2(0.55, 0.55), roughness: 0.88 });
   const edgeMat = new THREE.MeshStandardMaterial({ color: '#E9E0CF', roughness: 0.9 });
@@ -239,32 +239,55 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     flapGeo.computeVertexNormals();
     flapGeo.computeBoundingSphere();
     // the seal rides on the flap tip
-    const rs = fd - 0.035, [dy, dz, phi] = flapRow(rs, theta, curl);
+    const rs = fd - 0.03, [dy, dz, phi] = flapRow(rs, theta, curl);
     seal.position.set(0, H / 2 + dy + Math.sin(phi) * 0.0018, zHinge + wrap + dz + Math.cos(phi) * 0.0018);
     seal.rotation.set(-phi, 0, 0);
   }
 
   /* ---------------- wax seal ---------------- */
+  // poured gold wax seal holding the flap's point to the pocket; it rides with the flap
   const seal = new THREE.Group();
-  const sealMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.34, metalness: 0.05, alphaTest: 0.5, envMapIntensity: 1.6 });
-  loadImage('art/pseal.webp').then((img) => { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; t.anisotropy = 8; sealMat.map = t; sealMat.needsUpdate = true; }).catch(() => {});
-  const sealD = 0.2;
-  const sealMesh = new THREE.Mesh(new THREE.PlaneGeometry(sealD, sealD * 420 / 401), sealMat);
-  sealMesh.position.z = 0.0022; sealMesh.castShadow = true;
-  const sealBody = new THREE.Mesh(new THREE.CylinderGeometry(sealD * 0.43, sealD * 0.46, 0.004, 40), new THREE.MeshStandardMaterial({ color: '#EEE6D8', roughness: 0.4 }));
-  sealBody.rotation.x = Math.PI / 2; sealBody.position.z = 0.0001; sealBody.castShadow = true;
-  seal.add(sealBody, sealMesh); rig.add(seal);
+  const sealMesh = makeSeal(0.29, 0.009);
+  sealMesh.position.z = 0.0004;
+  seal.add(sealMesh); rig.add(seal);
   updateFlap();
 
   /* ---------------- card ---------------- */
   const CX = 18, CY = Math.max(24, Math.round(18 * Hc / Wc));
   const cardGeo = new THREE.PlaneGeometry(Wc, Hc, CX, CY);
   const cbase = cardGeo.attributes.position.array.slice();
-  const cardLit = new THREE.MeshStandardMaterial({ color: '#F7F1E6', roughness: 0.9, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide });
+  // printed card stock: matte face with cotton fibres that catch raking light
+  const cNrm = cardNormal(); cNrm.repeat.set(Wc * 5, Hc * 5);
+  const cardLit = new THREE.MeshStandardMaterial({ color: '#F7F1E6', roughness: 0.82, normalMap: cNrm, normalScale: new THREE.Vector2(0.09, 0.09), side: THREE.DoubleSide, shadowSide: THREE.DoubleSide, envMapIntensity: 0.5 });
   const cardFlat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthFunc: THREE.LessEqualDepth, toneMapped: false });
   const card = new THREE.Mesh(cardGeo, cardLit), cardTop = new THREE.Mesh(cardGeo, cardFlat);
   card.castShadow = true; card.receiveShadow = true; cardTop.renderOrder = 2;
   rig.add(card, cardTop);
+  // the card's thickness, gilded on its edges like a fine invitation; it follows the bend
+  const CT = 0.0065;
+  const ring = [];
+  for (let i = 0; i <= CX; i++) ring.push(i);                                   // top row
+  for (let j = 1; j <= CY; j++) ring.push(j * (CX + 1) + CX);                   // right side
+  for (let i = CX - 1; i >= 0; i--) ring.push(CY * (CX + 1) + i);               // bottom row
+  for (let j = CY - 1; j >= 1; j--) ring.push(j * (CX + 1));                    // left side
+  ring.push(0);
+  const edgeGeo = new THREE.BufferGeometry();
+  const ePos = new Float32Array(ring.length * 2 * 3), eIdx = [];
+  for (let k = 0; k < ring.length - 1; k++) { const a = k * 2, b = a + 1, c = a + 2, d = a + 3; eIdx.push(a, b, c, c, b, d); }
+  edgeGeo.setAttribute('position', new THREE.BufferAttribute(ePos, 3)); edgeGeo.setIndex(eIdx);
+  const edge = new THREE.Mesh(edgeGeo, new THREE.MeshStandardMaterial({ color: '#C2A066', metalness: 0.85, roughness: 0.32, envMapIntensity: 1.6, side: THREE.DoubleSide }));
+  edge.castShadow = true; edge.frustumCulled = false;
+  rig.add(edge);
+  function updateEdge() {
+    const p = cardGeo.attributes.position.array, n = cardGeo.attributes.normal.array, fade = 1 - ss(0.82, 1, S.lift);
+    ring.forEach((vi, k) => {
+      const o = vi * 3, t = CT * fade;
+      ePos[k * 6] = p[o]; ePos[k * 6 + 1] = p[o + 1]; ePos[k * 6 + 2] = p[o + 2];
+      ePos[k * 6 + 3] = p[o] - n[o] * t; ePos[k * 6 + 4] = p[o + 1] - n[o + 1] * t; ePos[k * 6 + 5] = p[o + 2] - n[o + 2] * t;
+    });
+    edgeGeo.attributes.position.needsUpdate = true; edgeGeo.computeVertexNormals(); edgeGeo.computeBoundingSphere();
+    edge.visible = fade > 0.001;
+  }
   let cardReady = heroCanvas(vw, vh, dpr).then((c) => {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
@@ -292,6 +315,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     cardGeo.attributes.position.needsUpdate = true;
     cardGeo.computeVertexNormals();
     cardGeo.computeBoundingSphere();
+    updateEdge();
   }
   updateCard();
 
@@ -388,10 +412,9 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     for (let i = 0; i <= NB; i++) along(i / NB * Ltot + S.pull, bp[i], bw[i]);
     setStrip(band, bp, bw, RW, S.pull, 0.032);
   }
-  rig.add(band);
 
   // Bow: two loops and a left tail around a knot; collapsing = untying.
-  const bow = new THREE.Group(); bow.position.copy(K); rig.add(bow);
+  const bow = new THREE.Group(); bow.position.copy(K); // ribbon kept off the envelope: the seal closes it
   const loopCurve = (dir, sc = 1) => {
     const u = new THREE.Vector3(Math.cos(dir), Math.sin(dir), 0);
     const P = (a, z) => u.clone().multiplyScalar(a * sc).setZ(z * sc);
@@ -477,17 +500,15 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
 
   const mark = (k) => () => { dirty[k] = true; };
   const tl = gsap.timeline({ paused: true });
-  tl.to(knot.position, { z: 0.003, duration: 0.12, ease: 'power2.out', yoyo: true, repeat: 1 }, 0)
-    .to(S, { untie: 1, duration: 0.55, ease: 'power2.in', onUpdate: mark('bow') }, 0.08)
-    .to(S, { pull: Ltot + 1.6, duration: 1.25, ease: 'power2.in', onUpdate: mark('band') }, 0.22)
-    .to(S, { flap: 1, duration: 1.15, ease: 'power2.inOut', onUpdate: mark('flap') }, 1.12)
-    .to(S, { slide: 1, duration: 1.25, ease: 'power2.inOut', onUpdate: mark('card') }, 1.95)
-    .to(S, { lift: 1, duration: 1.45, ease: 'power2.inOut', onUpdate: mark('card') }, 2.75)
-    .to(S, { cam: 1, duration: 2.25, ease: 'power2.inOut' }, 1.95)
-    .to(cardFlat, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 3.75)
-    .to(cs.material, { opacity: 0, duration: 0.8 }, 2.6)
-    .to([vig, dof], { opacity: 0, duration: 1.4, ease: 'sine.inOut' }, 2.0)
-    .add(() => { band.visible = false; }, 1.5);
+  // press the seal, the flap peels away with it, the card rises to the camera
+  tl.to(sealMesh.scale, { x: 0.965, y: 0.965, duration: 0.14, ease: 'power2.out', yoyo: true, repeat: 1 }, 0)
+    .to(S, { flap: 1, duration: 1.3, ease: 'power2.inOut', onUpdate: mark('flap') }, 0.28)
+    .to(S, { slide: 1, duration: 1.25, ease: 'power2.inOut', onUpdate: mark('card') }, 1.2)
+    .to(S, { lift: 1, duration: 1.45, ease: 'power2.inOut', onUpdate: mark('card') }, 2.0)
+    .to(S, { cam: 1, duration: 2.25, ease: 'power2.inOut' }, 1.2)
+    .to(cardFlat, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, 3.0)
+    .to(cs.material, { opacity: 0, duration: 0.8 }, 1.85)
+    .to([vig, dof], { opacity: 0, duration: 1.4, ease: 'sine.inOut' }, 1.25);
 
   const api = {
     ready: cardReady,

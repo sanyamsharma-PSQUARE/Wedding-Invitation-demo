@@ -33,7 +33,7 @@ export default function Opening3D({ active, onOpen, onGone }) {
       if (wantOpen.current) made.open();
     }).catch((e) => { console.warn('3D opening unavailable', e); if (!dead) setFallback(true); });
     // the envelope's foil line is drawn with the script face, so load it first
-    Promise.all([document.fonts.ready, document.fonts.load('400 48px "Pinyon Script"').catch(() => null)]).then(start);
+    Promise.all([document.fonts.ready, document.fonts.load('400 48px "Pinyon Script"').catch(() => null), document.fonts.load('italic 300 64px "Cormorant Garamond"').catch(() => null)]).then(start);
     // a rotation or resize before opening rebuilds the scene for the new shape
     let t;
     const onResize = () => {
@@ -69,10 +69,10 @@ export default function Opening3D({ active, onOpen, onGone }) {
   return (
     <div className="o3" ref={stage} aria-label="Sealed invitation">
       <div className="o3-gl" ref={host} />
-      <button className="o3-tap" onClick={open} aria-label="Untie the ribbon and open the invitation" />
+      <button className="o3-tap" onClick={open} aria-label="Break the seal and open the invitation" />
       <div className="o3-top"><span className="lab">An invitation</span></div>
       <button className="o3-skip" onClick={skip}>Skip</button>
-      <div className="o3-hint"><span className="lab">Touch the ribbon to open</span></div>
+      <div className="o3-hint"><span className="lab">Touch the seal to open</span></div>
     </div>
   );
 }

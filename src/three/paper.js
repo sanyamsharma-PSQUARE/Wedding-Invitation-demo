@@ -99,6 +99,13 @@ export function ridge(ctx, path, width, amt = 0.5) {
   ctx.restore();
 }
 
+// fine cotton-paper fibres as a tiling normal map, for printed card stock
+export function cardNormal() {
+  const t = tex(normalFrom(fibres().hgt, 2.6), false, 8);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+
 export function linen() {
   const S = 512, c = canvas(S, S), x = c.getContext('2d'), h = canvas(S, S), y = h.getContext('2d');
   x.fillStyle = '#DAD0C0'; x.fillRect(0, 0, S, S);

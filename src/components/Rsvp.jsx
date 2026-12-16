@@ -16,9 +16,9 @@ export default function Rsvp() {
   const [name, setName] = useState(saved.current?.name || '');
   const [phone, setPhone] = useState(saved.current?.phone || '');
   const [att, setAtt] = useState(saved.current?.att || '');
-  const [events, setEvents] = useState(saved.current?.ev || FUNCTIONS.map((f) => f.name));
+  const [events, setEvents] = useState(saved.current?.ev || []); // guests choose; nothing is ticked for them
   const [guests, setGuests] = useState(saved.current?.guests || 1);
-  const [meal, setMeal] = useState(saved.current?.meal || 'Vegetarian');
+  const [meal, setMeal] = useState(saved.current?.meal || '');
   const [msg, setMsg] = useState(saved.current?.msg || '');
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
@@ -76,8 +76,7 @@ export default function Rsvp() {
       <div className="hd"><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
       {!done && (
         <form className="form" noValidate onSubmit={submit}>
-          <p className="fh">Kindly reply</p>
-          <p className="fsub">We would love to know if you can make it</p>
+          <img className="emb" src="art/wax-sm.webp" alt="" aria-hidden="true" />
           
           <div className={`fl${errors.name ? ' bad' : ''}`}>
             <label htmlFor="nm">Your name</label>
@@ -137,7 +136,7 @@ export default function Rsvp() {
       )}
       {done && (
         <div className="thx" aria-live="polite">
-          <img className="s" id="stamp" src="art/pseal.webp" alt="" />
+          <img className="s" id="stamp" src="art/wax-sm.webp" alt="" />
           <h3>{done.att === 'yes' ? `Thank you, ${first}!` : `We'll miss you, ${first}`}</h3>
           <p>{done.att === 'yes'
             ? `We can't wait to celebrate with you. ${done.guests} ${done.guests > 1 ? 'guests' : 'guest'} for ${done.ev.length === FUNCTIONS.length ? 'every celebration' : `the ${done.ev.join(', ').toLowerCase()}`}.`

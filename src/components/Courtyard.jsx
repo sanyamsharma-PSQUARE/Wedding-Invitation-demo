@@ -14,8 +14,9 @@ export default function Courtyard() {
   }, { scope: ref });
   return (
     <section className="court" ref={ref}>
-      <div className="hd"><h2 data-split="">{W.venue}</h2></div>
+      <div className="hd"><h2 data-split="">The venue</h2><p data-r="">Where we will say our vows</p></div>
       <figure><img src="art/court.webp" alt="Painting of a haveli courtyard with a fountain" loading="lazy" /></figure>
+      <h3 data-r="">{W.venue}</h3>
       <p className="ven" data-r="">{W.area}</p>
       <a className="btn" href={W.maps} target="_blank" rel="noopener" data-r="">Directions</a>
     </section>
