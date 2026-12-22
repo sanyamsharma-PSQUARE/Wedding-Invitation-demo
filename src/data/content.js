@@ -32,11 +32,12 @@ export const FUNCTIONS = [
     venue: 'Sheesh Mahal Gardens', area: 'Sector 9, Chandigarh', dress: 'Pastel traditional',
     schedule: [['9:30 AM', 'Baraat and Milni'], ['11:00 AM', 'Ceremony'], ['1:30 PM', 'Lunch'], ['4:00 PM', 'Doli']],
     calendar: ['20270131T040000Z', '20270131T113000Z'] },
-  { id: 'reception', name: 'Reception', day: 'Monday', date: 1, month: 'February', mo: 'Feb', time: '7:30 PM',
-    venue: 'The Orchid Ballroom', area: 'Sector 35, Chandigarh', dress: 'Black tie, Indian or Western',
-    schedule: [['7:30 PM', 'Welcome drinks'], ['8:30 PM', 'The couple arrives'], ['9:00 PM', 'Dinner and dancing']],
-    calendar: ['20270201T140000Z', '20270201T183000Z'] },
+  { id: 'reception', name: 'Reception', day: 'Monday', date: 1, month: 'February', mo: 'Feb', time: '8:00 PM',
+    venue: 'AKM Resorts', area: 'Patiala Road, near Swastik Vihar, Zirakpur, Punjab 140603', dress: 'Evening formal, Indian or Western',
+    calendar: ['20270201T143000Z', '20270201T183000Z'] },
 ].map((f) => ({ ...f, maps: maps(`${f.venue} ${f.area}`), calendarUrl: cal(f.name, f.calendar[0], f.calendar[1], `${f.venue}, ${f.area}`) }));
+
+export const RECEPTION = { at: '2027-02-01T20:00:00+05:30' };
 
 export const NOTES = [
   ['Arrival', 'Valet parking is available at every venue.'],

@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { gsap, RM } from '../lib/gsap.js';
 
-export default function Finale() {
+export default function Finale({ line = 'and the Singh & Garg families', after = null }) {
   const ref = useRef(null);
   useGSAP(() => {
     gsap.fromTo('.pf .bg', { yPercent: -4 }, { yPercent: 2, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom bottom', scrub: true } });
@@ -14,7 +14,8 @@ export default function Finale() {
       <div className="tx">
         <span className="lab">With love and gratitude</span>
         <p className="nm">Prabhsimran<span className="amp">&amp;</span>Aarzoo</p>
-        <p className="fy">and the Singh &amp; Garg families</p>
+        <p className="fy">{line}</p>
+        {after && <p className="ft">{after}</p>}
       </div>
       <button className="btn top" onClick={() => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' })}>Back to the top</button>
     </footer>

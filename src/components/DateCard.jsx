@@ -36,7 +36,7 @@ export default function DateCard() {
 
   return (
     <section className="sec dsec" id="date" ref={ref}>
-      <div className="hd"><h2 data-split="">Save the date</h2></div>
+      <div className="hd"><h2 data-split="">Save the date</h2><p data-r="">Please keep both days free for us</p></div>
       <div className="dstage">
         <div className="dcrd">
           <div className="vig"><img src="art/env.webp" alt="Painted haveli and gardens" loading="lazy" /></div>
@@ -45,7 +45,7 @@ export default function DateCard() {
           <p className="dmy">January 2027</p>
           <p className="dw">The wedding</p>
           <svg className="rule" aria-hidden="true"><use href="#rule" /></svg>
-          <div className="rc"><p className="rcd">Monday, 1 February</p><p className="dw">The reception</p></div>
+          <div className="rc"><p className="rcd">Monday, 1 February</p><p className="dw">The reception</p><p className="rct">8 PM at AKM Resorts, Zirakpur</p></div>
         </div>
       </div>
       <p className="left" data-r="">{left}</p>

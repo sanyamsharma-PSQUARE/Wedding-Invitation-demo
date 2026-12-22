@@ -41,10 +41,12 @@
   --sh-paper:0 1px 2px rgba(80,60,30,.08),0 24px 40px -26px rgba(80,60,30,.45)}
 
 *{box-sizing:border-box;min-width:0}
+/* full-height numerals everywhere: the font shorthand resets this, so it is set here for all */
+*,*::before,*::after{font-feature-settings:"lnum" 1!important}
 html,body{margin:0}
 html{-webkit-text-size-adjust:100%}
 html.lock,html.lock body{overflow:hidden;height:100%}
-body{background:var(--linen) radial-gradient(ellipse at 50% 0%,#F3EDE2,#E3DACA 75%) fixed;color:var(--ink);font:var(--f-body);font-variant-numeric:lining-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--linen) radial-gradient(ellipse at 50% 0%,#F3EDE2,#E3DACA 75%) fixed;color:var(--ink);font:var(--f-body);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 #app{position:relative;max-width:480px;margin:0 auto;background:var(--paper);overflow:clip;box-shadow:0 0 0 1px rgba(156,130,86,.15),0 40px 120px rgba(80,60,30,.18)}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 img{max-width:100%}
@@ -133,6 +135,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .dcrd .dw{margin:var(--s1) 0 0;font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
 .dcrd .rule{margin:var(--s4) auto var(--s3);width:72px}
 .dcrd .rcd{font:400 22px/1.3 var(--serif);color:var(--ink)}
+.dcrd .rct{margin-top:var(--s1);font:var(--f-meta);color:var(--mut)}
 .dsec .left{margin:var(--s5) 0 0;font:var(--f-lead);color:var(--mut)}
 
 /* ---------- celebrations: a printed programme ---------- */
@@ -217,6 +220,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .pf .nm{margin:var(--s3) 0 0;font:var(--f-names);color:var(--ink)}
 .pf .nm .amp{display:block;font-size:.5em;line-height:1.5;color:var(--champd)}
 .pf .fy{margin-top:var(--s3);font:var(--f-lead);color:var(--mut)}
+.pf .ft{margin-top:var(--s5);font:var(--f-label);letter-spacing:var(--t-label);text-transform:uppercase;color:var(--champd)}
 .pf .top{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + var(--s6));translate:-50% 0;z-index:2;background:rgba(28,24,20,.55);border-color:rgba(227,211,176,.6);color:var(--paper);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
 /* ---------- 3D opening overlay ---------- */
@@ -282,3 +286,26 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .e3-half.a{clip-path:polygon(0 0,52% 0,46% 22%,55% 40%,44% 58%,54% 78%,47% 100%,0 100%)}
 .e3-half.b{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,54% 78%,44% 58%,55% 40%,46% 22%)}
 
+
+/* ---------- reception: block your calendar ---------- */
+.rsec{background:var(--paper2);text-align:center}
+.rcal{position:relative;margin:var(--s6) auto 0;width:min(100%,320px);padding:var(--s5) var(--s4) var(--s5);border-radius:var(--r-paper);background:var(--grain),var(--card);background-size:180px 180px,auto;box-shadow:var(--sh-paper)}
+.rcal::after{content:"";position:absolute;inset:9px;border:1px solid var(--line2);border-radius:2px;pointer-events:none}
+.rcal .mo{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
+.rcal .cw,.rcal .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.rcal .cw{margin-top:var(--s3);padding-bottom:var(--s1);border-bottom:1px solid var(--line2);font:var(--f-label);letter-spacing:.1em;color:var(--soft)}
+.rcal .cg{position:relative;font-variant-numeric:lining-nums tabular-nums;margin-top:var(--s1);font:400 18px/40px var(--serif);color:var(--ink)}
+.rcal .cg span{display:block}
+.rcal .cg .on{font-weight:600;font-size:22px;color:#7A2233}
+.rcal .ink{position:absolute;left:calc(100% / 14 - 21px);top:-1px;width:42px;height:42px;overflow:visible;pointer-events:none}
+.rcal .ink path{fill:none;stroke:#7A2233;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.rcal .rule{margin:var(--s4) auto var(--s2);width:72px}
+.rcal .tm{font:var(--f-script);font-size:44px}
+.rcal .tm span{display:inline-block;padding:0 .1em;background:linear-gradient(100deg,#957446,#C4A365 45%,#A5834C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rcal .dw{font:var(--f-caps);letter-spacing:var(--t-caps);text-transform:uppercase;color:var(--ink)}
+.rsec .left{margin:var(--s5) 0 0;font:var(--f-lead);color:var(--mut)}
+.rven{background:var(--paper);text-align:center}
+.rven .chd{display:block;width:120px;margin:var(--s6) auto 0}
+.rven h3{margin:var(--s4) 0 0;font:var(--f-sub);color:var(--ink)}
+.rven .ven{margin:var(--s1) 0 0;font:var(--f-meta);color:var(--mut)}
+.rven .btn{margin-top:var(--s4)}
