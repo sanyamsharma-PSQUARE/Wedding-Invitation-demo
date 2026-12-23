@@ -25,7 +25,8 @@ export default function DateCard() {
   useGSAP(() => {
     if (RM) return;
     gsap.timeline({ scrollTrigger: { trigger: '.dcrd', start: 'top 72%', once: true } })
-      .fromTo('.dcrd .vig', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power3.inOut' }, 0)
+      // the clip is removed once revealed, so it never cuts the arch's frame
+      .fromTo('.dcrd .vig', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.5, ease: 'power3.inOut', clearProps: 'clipPath' }, 0)
       .fromTo('.dcrd .vig img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
       .from('.dcrd .dd', { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.6)
       .from('.dcrd .dnum span', { yPercent: 105, duration: 1.2, stagger: 0.08, ease: 'expo.out' }, 0.7)

@@ -288,12 +288,19 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     edgeGeo.attributes.position.needsUpdate = true; edgeGeo.computeVertexNormals(); edgeGeo.computeBoundingSphere();
     edge.visible = fade > 0.001;
   }
-  let cardReady = heroCanvas(vw, vh, dpr).then((c) => {
+  // The card is a picture of the page's first screen. It is painted once early
+  // (so the card shows something while the guest looks at the envelope) and
+  // painted again when the seal is pressed, when every font has settled, so it
+  // always matches the page it turns into.
+  const paintCard = () => heroCanvas(vw, vh, dpr).then((c) => {
+    const old = cardLit.map;
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true;
     cardLit.map = t; cardLit.color.set('#ffffff'); cardLit.needsUpdate = true;
     cardFlat.map = t; cardFlat.needsUpdate = true;
+    if (old && old !== t) old.dispose();
   }).catch(() => {});
+  let cardReady = paintCard();
   S.slide = 0; S.lift = 0;
   function updateCard() {
     const p = cardGeo.attributes.position.array;
@@ -515,7 +522,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     arrive() { gsap.fromTo(S, { arrive: 0 }, { arrive: 1, duration: 2.2, ease: 'power3.out' }); },
     async open() {
       if (opened) return; opened = true;
-      await Promise.race([cardReady, new Promise((r) => setTimeout(r, 1500))]);
+      await Promise.race([cardReady.then(() => (document.fonts ? document.fonts.ready : null)).then(paintCard), new Promise((r) => setTimeout(r, 2500))]);
       tl.eventCallback('onComplete', () => {
         onOpen && onOpen();          // the page under the stage is now identical to this frame
         onGone && onGone(api);       // the wrapper fades the stage out and disposes

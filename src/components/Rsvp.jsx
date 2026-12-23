@@ -76,7 +76,7 @@ export default function Rsvp() {
       <div className="hd"><h2 data-split="">Will you join us?</h2><p data-r="">Please reply by {SITE.rsvpBy}</p></div>
       {!done && (
         <form className="form" noValidate onSubmit={submit}>
-          <img className="emb" src="art/wax-sm.webp" alt="" aria-hidden="true" />
+          <img className="emb" src="art/seal-poppy-sm.webp" alt="" aria-hidden="true" />
           
           <div className={`fl${errors.name ? ' bad' : ''}`}>
             <label htmlFor="nm">Your name</label>
@@ -136,7 +136,7 @@ export default function Rsvp() {
       )}
       {done && (
         <div className="thx" aria-live="polite">
-          <img className="s" id="stamp" src="art/wax-sm.webp" alt="" />
+          <img className="s" id="stamp" src="art/seal-poppy-sm.webp" alt="" />
           <h3>{done.att === 'yes' ? `Thank you, ${first}!` : `We'll miss you, ${first}`}</h3>
           <p>{done.att === 'yes'
             ? `We can't wait to celebrate with you. ${done.guests} ${done.guests > 1 ? 'guests' : 'guest'} for ${done.ev.length === FUNCTIONS.length ? 'every celebration' : `the ${done.ev.join(', ').toLowerCase()}`}.`

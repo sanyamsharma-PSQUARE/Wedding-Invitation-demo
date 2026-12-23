@@ -53,6 +53,8 @@ export default function Envelope({ active, onOpen, onGone }) {
         gsap.set(card, { zIndex: 9 });
         gsap.timeline()
           .to('.e3-pocket,.e3-back,.e3-flap,.e3-shadow,.e3-fshadow', { y: '+=100vh', duration: 1.2, ease: 'power2.in' }, 0)
+          // the card's own lettering steps aside as it grows, so only the page's names remain
+          .to(card.querySelector('.e3-cardtx'), { autoAlpha: 0, filter: 'blur(6px)', duration: 0.7, ease: 'sine.inOut' }, 0.15)
           .to(card, { x: `+=${innerWidth / 2 - (r.left + r.width / 2)}`, y: `+=${innerHeight / 2 - (r.top + r.height / 2)}`, scale: s, borderRadius: 0, duration: 1.6, ease: 'expo.inOut' }, 0.1)
           .to(stage, { backgroundColor: '#F6F0E6', duration: 1, ease: 'sine.inOut' }, 0.6)
           .add(onOpen, 1.5)
@@ -80,7 +82,7 @@ export default function Envelope({ active, onOpen, onGone }) {
         <div className="e3-knot">
           <img className="e3-bow" src="art/bow.webp" alt="" draggable="false" />
           <button className="e3-seal" onClick={() => open()} aria-label="Open the invitation">
-            <img src="art/pseal.webp" alt="" draggable="false" /><i className="sheen" />
+            <img src="art/seal-poppy-sm.webp" alt="" draggable="false" /><i className="sheen" />
           </button>
         </div>
       </div>

@@ -4,6 +4,21 @@ import { loadImage, drawCover } from './paper.js';
    in the DOM) into a canvas, so the card that comes out of the envelope is
    pixel-for-pixel the page it turns into. Text is drawn glyph by glyph at
    the positions the browser chose, so kerning, spacing and wrapping match. */
+// The page asks for e.g. Cormorant italic 300, but only the 400 and 500 italics
+// are loaded, so the browser shows the nearest face. A canvas asking for the
+// missing weight can fall back to a different typeface altogether, so use the
+// weight the page is really showing.
+function canvasFont(s) {
+  const fam = s.fontFamily.split(',')[0].trim().replace(/["']/g, '');
+  const want = parseInt(s.fontWeight, 10) || 400;
+  const faces = [...document.fonts].filter((f) => f.family.replace(/["']/g, '') === fam && f.style === s.fontStyle && f.status === 'loaded');
+  let w = want;
+  if (faces.length && !faces.some((f) => parseInt(f.weight, 10) === want)) {
+    w = faces.map((f) => parseInt(f.weight, 10)).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+  }
+  return `${s.fontStyle} ${w} ${s.fontSize} ${s.fontFamily}`;
+}
+
 export async function heroCanvas(vw, vh, dpr) {
   const hero = document.getElementById('hero');
   if (!hero) throw new Error('no hero');
@@ -20,8 +35,8 @@ export async function heroCanvas(vw, vh, dpr) {
   const frm = hero.querySelector('.frm');
   if (frm) {
     const r = frm.getBoundingClientRect();
-    const img = await loadImage('art/frame.webp');
-    drawCover(ctx, img, r.left, r.top, r.width, r.height);
+    const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(frm).backgroundImage);
+    if (m) { const img = await loadImage(m[1]); drawCover(ctx, img, r.left, r.top, r.width, r.height); }
   }
 
   const tx = hero.querySelector('.tx');
@@ -37,7 +52,7 @@ export async function heroCanvas(vw, vh, dpr) {
     if (el.closest('svg')) continue;
     const s = getComputedStyle(el);
     if (s.visibility === 'hidden' || +s.opacity === 0) continue;
-    ctx.font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+    ctx.font = canvasFont(s);
     ctx.fillStyle = s.color;
     ctx.textBaseline = 'alphabetic';
     const m = ctx.measureText('Hgy');
