@@ -58,6 +58,19 @@ export default function Timeline() {
 
   useGSAP(() => {
     const rows = gsap.utils.toArray('.pg');
+    // the line runs exactly from the first dot to the last, whatever the text
+    // heights, so it never hangs past the final celebration
+    const prog = ref.current.querySelector('.prog'), rail = ref.current.querySelector('.rail3');
+    const fit = () => {
+      const dots = prog.querySelectorAll('.pg .nd');
+      if (!dots.length) return;
+      const p = prog.getBoundingClientRect(), a = dots[0].getBoundingClientRect(), b = dots[dots.length - 1].getBoundingClientRect();
+      rail.style.top = `${a.top + a.height / 2 - p.top}px`;
+      rail.style.bottom = `${p.bottom - (b.top + b.height / 2)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(prog);
+    document.fonts && document.fonts.ready.then(fit);
     if (RM) { gsap.set('.rfill3', { scaleY: 1 }); rows.forEach((r) => { r.dataset.on = ''; }); return; }
     gsap.fromTo('.rfill3', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.prog', start: 'top 60%', end: 'bottom 60%', scrub: 0.6 } });
     rows.forEach((r) => {
@@ -70,6 +83,7 @@ export default function Timeline() {
         .fromTo(r.querySelector('.pt span'), { clipPath: 'inset(-20% 100% -30% 0)' }, { clipPath: 'inset(-20% 0% -30% 0)', duration: 1.1, ease: 'power2.inOut' }, 0.3)
         .from(r.querySelectorAll('.pn3,.pv,.pl'), { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.75);
     });
+    return () => ro.disconnect();
   }, { scope: ref });
 
   const toggle = (i) => { setOpen((o) => (o === i ? -1 : i)); setTimeout(() => ScrollTrigger.refresh(), 560); };

@@ -144,7 +144,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .prog ol{list-style:none;margin:0;padding:0}
 .rail3{position:absolute;left:50%;top:40px;bottom:60px;width:1px;margin-left:-.5px;background:var(--line2)}
 .rfill3{position:absolute;inset:0;background:linear-gradient(var(--champl),var(--champ) 25%,var(--champ));transform-origin:50% 0}
-.pg{position:relative;display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;padding-bottom:var(--s7)}
+.pg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;padding-bottom:var(--s7)}
 .pg:last-child{padding-bottom:0}
 .pg .nd{grid-column:2;grid-row:1;justify-self:center;width:11px;height:11px;border-radius:50%;background:var(--paper2);box-shadow:0 0 0 1px var(--champ);transition:background .6s var(--eo),box-shadow .6s var(--eo)}
 .pg[data-on] .nd{background:var(--champd);box-shadow:0 0 0 1px var(--champd),0 0 0 5px rgba(184,153,106,.16)}
@@ -176,7 +176,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .nt3{margin:var(--s3) auto 0;max-width:30ch;font:var(--f-meta);color:var(--mut)}
 .acts3{display:flex;justify-content:center;margin-top:var(--s4)}
 .tls .note{margin-top:var(--s6)}
-@media (max-width:370px){.pg{grid-template-columns:1fr 22px 1fr}.pt{font-size:33px}.pn3{letter-spacing:.18em}.pg .art img{width:min(100%,118px)}}
+@media (max-width:370px){.pg{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.pt{font-size:31px}.pn3{letter-spacing:.18em}.pg .art img{width:min(100%,118px)}}
 
 /* ---------- reply ---------- */
 .rsvp{background:var(--paper);padding-bottom:0}
@@ -343,3 +343,4 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 .lab,.ph .lab,.dcrd .dd,.btn{letter-spacing:.24em!important}
 .pw2 .inm,.pf .nm{font-size:clamp(42px,12.4vw,58px)}
 @media (min-width:900px){.pw2 .inm{font-size:clamp(56px,4.6vw,72px)}.pf .nm{font-size:clamp(56px,5vw,80px)}}
+@media (max-width:340px){.pg .pd,.pg .pv{font-size:15px}}
