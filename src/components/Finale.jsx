@@ -13,7 +13,7 @@ export default function Finale({ line = 'and the Singh & Garg families', after =
       <div className="bg" />
       <div className="tx">
         <span className="lab">With love and gratitude</span>
-        <p className="nm">Prabhsimran<span className="amp">&amp;</span>Aarzoo</p>
+        <p className="nm">Prabhsimran<span className="amp">&amp;</span>Arzoo</p>
         <p className="fy">{line}</p>
         {after && <p className="ft">{after}</p>}
       </div>

@@ -127,11 +127,11 @@ export default function Rsvp() {
           )}
           <div className="fl">
             <label htmlFor="msg">A blessing for the couple <span className="opt">optional</span></label>
-            <textarea id="msg" placeholder="Write a few words for Prabhsimran and Aarzoo" value={msg} onChange={(e) => setMsg(e.target.value)} />
+            <textarea id="msg" placeholder="Write a few words for Prabhsimran and Arzoo" value={msg} onChange={(e) => setMsg(e.target.value)} />
           </div>
           <button className="btn fill send" type="submit" disabled={sending}>{sending ? 'Sending your reply' : 'Send my reply'}</button>
           {sendErr && <p className="err" style={{ display: 'block', textAlign: 'center' }}>We could not send your reply. Check your connection and tap send again.</p>}
-          <p className="fine">{SITE.rsvpEndpoint ? 'Your reply goes straight to Prabhsimran and Aarzoo.' : 'Replies are saved on this device for now.'}</p>
+          <p className="fine">{SITE.rsvpEndpoint ? 'Your reply goes straight to Prabhsimran and Arzoo.' : 'Replies are saved on this device for now.'}</p>
         </form>
       )}
       {done && (

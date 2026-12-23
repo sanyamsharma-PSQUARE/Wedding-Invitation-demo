@@ -1,4 +1,4 @@
-# Prabhsimran & Aarzoo
+# Prabhsimran & Arzoo
 
 A royal, minimal digital wedding invitation that joins two worlds: a vivid painted
 Punjabi haveli on the outside, and quiet ivory paper on the inside.

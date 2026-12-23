@@ -24,7 +24,7 @@ export default function Invitation() {
         <p className="req" data-fill="">request the honour of your presence at the wedding of their son</p>
         <p className="inm">Prabhsimran</p>
         <p className="with">with</p>
-        <p className="inm" style={{ marginTop: 0 }}>Aarzoo</p>
+        <p className="inm" style={{ marginTop: 0 }}>Arzoo</p>
         <p className="req" data-fill="">daughter of</p>
         <p className="par" data-fill="" style={{ marginTop: 6 }}><b>{FAMILIES.bride[0]}</b><b>&amp; {FAMILIES.bride[1]}</b></p>
         <p className="note">Family names are placeholders for now.</p>

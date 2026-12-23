@@ -3,7 +3,7 @@
 
 export const SITE = {
   weddingAt: '2027-01-31T11:00:00+05:30', // countdown target, India time
-  hashtag: '#PrabhKiAarzoo',
+  hashtag: '#PrabhKiArzoo',
   rsvpBy: '10 January 2027',
   rsvpEndpoint: '', // Google Apps Script web-app URL, see docs/RSVP-SETUP.md
   rsvpStorageKey: 'pa-couture-rsvp-v1',
@@ -16,7 +16,7 @@ export const FAMILIES = {
 
 const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 const cal = (title, a, b, place) =>
-  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Prabhsimran & Aarzoo: ${title}`)}&dates=${a}/${b}&location=${encodeURIComponent(place)}`;
+  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Prabhsimran & Arzoo: ${title}`)}&dates=${a}/${b}&location=${encodeURIComponent(place)}`;
 
 export const FUNCTIONS = [
   { id: 'mehendi', name: 'Mehendi', day: 'Friday', date: 29, month: 'January', mo: 'Jan', time: '4:00 PM onwards',
@@ -43,5 +43,5 @@ export const NOTES = [
   ['Arrival', 'Valet parking is available at every venue.'],
   ['Little ones', 'Children are warmly welcome at all celebrations.'],
   ['Gifts', 'Your presence is the only gift we ask for.'],
-  ['Photographs', `Share yours with ${'#PrabhKiAarzoo'}.`],
+  ['Photographs', `Share yours with ${'#PrabhKiArzoo'}.`],
 ];

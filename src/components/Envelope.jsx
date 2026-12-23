@@ -72,7 +72,7 @@ export default function Envelope({ active, onOpen, onGone }) {
           <div className="e3-cardart" />
           <div className="e3-cardtx">
             <span className="lab">Together with their families</span>
-            <p className="n">Prabhsimran<span>&amp;</span>Aarzoo</p>
+            <p className="n">Prabhsimran<span>&amp;</span>Arzoo</p>
           </div>
         </div>
         <div className="e3-pocket"><i className="l" /><i className="r" /><i className="b" /></div>

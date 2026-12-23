@@ -2,7 +2,7 @@
 
 Takes about five minutes and costs nothing.
 
-1. Create a new Google Sheet (for example "Prabhsimran & Aarzoo RSVPs").
+1. Create a new Google Sheet (for example "Prabhsimran & Arzoo RSVPs").
 2. In the sheet, open **Extensions > Apps Script**.
 3. Delete the starter code and paste everything from `docs/rsvp-apps-script.gs`. Save.
 4. Click **Deploy > New deployment**, choose type **Web app**, then set:

@@ -30,7 +30,7 @@ export default function Preloader({ onDone }) {
     <div id="pre" ref={ref} role="status" aria-label="Loading invitation">
       <div className="in">
         <div className="ps"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="78" transform="rotate(-90 80 80)" /></svg><img src="art/seal-poppy-sm.webp" alt="" /></div>
-        <div className="nm">Prabhsimran<i>&amp;</i>Aarzoo</div>
+        <div className="nm">Prabhsimran<i>&amp;</i>Arzoo</div>
         <div className="bar"><i /></div>
       </div>
     </div>
