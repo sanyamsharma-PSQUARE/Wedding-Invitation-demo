@@ -100,7 +100,7 @@ function Film({ play }) {
     // ---- Invitation card: laid on the page, its flowers settling as if just hung.
     gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
       .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
-      .from('.garland', { yPercent: -26, opacity: 0, duration: 1.7, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
+      .from('.garland', { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
     // ---- The couple: each keepsake comes up out of the haze above the name it stands for.
     q('.one figure').forEach((f) => gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 84%', once: true } })
       .from(f, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
@@ -143,7 +143,7 @@ function Film({ play }) {
           last line leads straight into the couple below. */}
       <section className="sec inv" aria-labelledby="inv-h">
         <div className="letter">
-          <img className="garland" src="art/rx-garland.webp" alt="" width="1536" height="760" />
+          <img className="garland" src="art/garland-hung.webp" alt="" width="1479" height="710" />
           <div className="words" data-seq="">
             <p className="sub" data-rv="capitals">{W.hosts[0]}</p>
             <p className="and" data-rv="rise">&amp;</p>

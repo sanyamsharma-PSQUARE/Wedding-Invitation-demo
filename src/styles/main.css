@@ -112,17 +112,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 
 /* ---------- the hosts' invitation: a card under hanging flowers ---------- */
 .inv{padding-top:calc(var(--sec) * .7);padding-left:20px;padding-right:20px}
-.letter{position:relative;overflow:hidden;margin:0 auto;max-width:372px;border-radius:var(--r-paper);background:var(--card);box-shadow:0 1px 2px rgba(90,60,30,.06),0 30px 60px -30px rgba(110,78,40,.42)}
+.letter{position:relative;margin:44px auto 0;max-width:372px;border-radius:var(--r-paper);background:var(--card);box-shadow:0 1px 2px rgba(90,60,30,.06),0 30px 60px -30px rgba(110,78,40,.42)}
 /* the border comes up out of the flowers, never across them */
 .letter::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:2px;pointer-events:none}
-.garland{position:relative;width:112%;max-width:none;height:auto;margin-left:-6%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
-.letter .words{position:relative;margin-top:-19%;padding:0 20px 52px}
+/* hung over the top edge: buds and leaves rise past the card, nothing is cut */
+.garland{position:absolute;left:-5%;top:0;width:110%;max-width:none;height:auto;translate:0 -23%;filter:drop-shadow(0 5px 6px rgba(80,56,28,.2));pointer-events:none}
+.letter .words{position:relative;padding:34% 20px 52px}
 .letter .sub{letter-spacing:.07em;text-indent:.07em}
 @media (max-width:599px){.letter .sub{font-size:18px}}
 .letter .and{font:500 19px/1.6 var(--cap);color:var(--gold2)}
 .letter .ask{margin:20px 0 6px}
 @media (max-width:599px){.letter .title span{display:block}}
-@media (min-width:900px){.letter{max-width:860px}.letter .words{margin-top:-27%;padding-bottom:76px}.letter .and{font-size:24px}.letter .ask{margin:26px 0 8px}}
+@media (min-width:900px){.letter{max-width:760px;margin-top:84px}.letter .words{padding-top:29%;padding-bottom:76px}.letter .and{font-size:24px}.letter .ask{margin:26px 0 8px}}
 
 /* ---------- the couple ---------- */
 .duo{padding-top:72px}
