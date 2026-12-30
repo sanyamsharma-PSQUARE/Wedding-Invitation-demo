@@ -1,22 +1,12 @@
-# Prabhsimran & Arzoo
+# Prabhsimran & Arzoo: the wedding card
 
-A royal, minimal digital wedding invitation that joins two worlds: a vivid painted
-Punjabi haveli on the outside, and quiet ivory paper on the inside.
+The digital wedding invitation, 29 January to 1 February 2027. It shares its
+theme (golden light, ivory marble, roses, Cinzel and Cormorant) with the
+reception card in the Reception-Invitation repository.
 
-**The experience**
-- The whole screen is the envelope: a painted haveli and mustard fields on cotton paper,
-  tied with ivory silk, with a pearl poppy wax seal pressed into the bow.
-- Touch the seal: it cracks, the bow lifts away, the ribbons slide off, the flap opens
-  and the envelope draws down.
-- The card: the couple's names on cream paper inside a torn-paper collage of
-  bougainvillea, clouds and the haveli.
-- Letterpress wording that inks in as you scroll, above a sculpted paper poppy.
-- A painted courtyard for the venue, then **press and hold the pearl seal** to emboss the date.
-- An emerald countdown framed by a fine jharokha line, the five celebrations as a
-  stacked deck (scroll to deal, tap to turn), an RSVP that ends in paper waves,
-  and the haveli at night with sky lanterns.
-
-No religious symbols. Royal palette: cream, champagne, emerald and the paintings' own colours.
+**In order:** the sealed envelope, the opening scene, the hosts' invitation, the
+couple, the functions (photo cards that glide by themselves until touched), the
+countdown with falling petals, the programme, the family, and the close.
 
 ## Running and deploying
 
@@ -26,9 +16,9 @@ npm run dev
 npm run build
 ```
 
-On vercel.com: **Add New > Project**, import this repository, **Deploy**. Every push to `main` redeploys.
+Every push to `main` updates the live site on Vercel. `/reception` sends guests
+to the reception card.
 
 ## Editing
 
-Dates, functions, venues, families and the RSVP endpoint live in `src/data/content.js`.
-Replies go to a Google Sheet once you follow `docs/RSVP-SETUP.md`.
+Names, functions, dates and times all live in `src/data/content.js`.

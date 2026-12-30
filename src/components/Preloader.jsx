@@ -6,7 +6,7 @@ import { gsap, RM, wait } from '../lib/gsap.js';
 export default function Preloader({ onDone }) {
   const ref = useRef(null);
   useGSAP(() => {
-    const img = new Image(); img.src = "art/frame.webp";
+    const img = new Image(); img.src = "art/wx-hero.webp";
     const imgReady = new Promise((r) => { if (img.complete) r(); else { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }); } });
     const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
     const bar = ref.current.querySelector('.bar i');
@@ -19,7 +19,7 @@ export default function Preloader({ onDone }) {
         .from('.bar', { autoAlpha: 0, duration: 0.5 }, 0.6);
       gsap.to(prog, { v: 0.85, duration: 1.2, ease: 'power1.out', onUpdate: () => { bar.style.transform = `scaleX(${prog.v})`; } });
     }
-    Promise.all([Promise.race([Promise.all([imgReady, fonts, new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = "art/env.webp"; }), new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = "art/seal-poppy.webp"; })]), wait(2500)]), wait(RM ? 200 : 1300)]).then(() => {
+    Promise.all([Promise.race([Promise.all([imgReady, fonts, new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = "art/rx-liner.webp"; }), new Promise((r) => { const i = new Image(); i.onload = i.onerror = r; i.src = "art/seal-poppy.webp"; })]), wait(2500)]), wait(RM ? 200 : 1300)]).then(() => {
       bar.style.transform = 'scaleX(1)';
       if (RM) { onDone(); return; }
       gsap.to(ref.current, { autoAlpha: 0, duration: 0.5, ease: 'power2.inOut', onStart: onDone });
@@ -27,7 +27,7 @@ export default function Preloader({ onDone }) {
   }, { scope: ref });
 
   return (
-    <div id="pre" ref={ref} role="status" aria-label="Loading invitation">
+    <div id="pre" ref={ref} role="status" aria-label="Loading">
       <div className="in">
         <div className="ps"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="78" transform="rotate(-90 80 80)" /></svg><img src="art/seal-poppy-sm.webp" alt="" /></div>
         <div className="nm">Prabhsimran<i>&amp;</i>Arzoo</div>

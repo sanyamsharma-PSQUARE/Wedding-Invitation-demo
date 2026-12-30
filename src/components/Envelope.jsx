@@ -36,8 +36,6 @@ export default function Envelope({ active, onOpen, onGone }) {
       .to('.e3-knot', { scale: 1.12, y: -14, rotation: -3, filter: 'drop-shadow(0px 28px 22px rgba(50,30,10,0.26))', duration: 0.55, ease: 'power2.out' }, 0.05)
       .to('.e3-knot', { x: '40vw', y: '-100vh', rotation: 16, duration: 1, ease: 'power2.in' }, 0.55)
       // the ribbon is pulled out from under the envelope, fully off screen
-      .to('.e3-rib.v', { y: '115vh', duration: 1.05, ease: 'power3.in' }, 0.75)
-      .to('.e3-rib.h', { x: '115vw', duration: 1.05, ease: 'power3.in' }, 0.85)
       // the envelope tips slightly toward the guest while the flap swings open
       .to('.e3', { rotationX: 7, y: -6, duration: 1.4, ease: 'sine.inOut' }, 1.2)
       .to('.e3-flap', { rotationX: 178, duration: 1.35, ease: 'power2.inOut' }, 1.6)
@@ -58,6 +56,7 @@ export default function Envelope({ active, onOpen, onGone }) {
           .to(card, { x: `+=${innerWidth / 2 - (r.left + r.width / 2)}`, y: `+=${innerHeight / 2 - (r.top + r.height / 2)}`, scale: s, borderRadius: 0, duration: 1.6, ease: 'expo.inOut' }, 0.1)
           .to(stage, { backgroundColor: '#F6F0E6', duration: 1, ease: 'sine.inOut' }, 0.6)
           .add(onOpen, 1.5)
+          .from('#hero .tx > *:not([data-pop])', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.07, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, 1.55)
           .to(stage, { autoAlpha: 0, duration: 0.8, ease: 'sine.inOut', onComplete: () => { onGone(); ScrollTrigger.refresh(); } }, 1.65);
       }, 3.85);
   });
@@ -78,9 +77,7 @@ export default function Envelope({ active, onOpen, onGone }) {
         <div className="e3-pocket"><i className="l" /><i className="r" /><i className="b" /></div>
         <div className="e3-fshadow" />
         <div className="e3-flap"><div className="f fr"><i /><b className="shade" /></div><div className="f bk" /></div>
-        <i className="e3-rib h" /><i className="e3-rib v" />
         <div className="e3-knot">
-          <img className="e3-bow" src="art/bow.webp" alt="" draggable="false" />
           <button className="e3-seal" onClick={() => open()} aria-label="Open the invitation">
             <img src="art/seal-poppy-sm.webp" alt="" draggable="false" /><i className="sheen" />
           </button>

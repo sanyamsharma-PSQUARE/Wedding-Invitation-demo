@@ -25,15 +25,15 @@ export default function Opening3D({ active, onOpen, onGone }) {
       if (dead) return;
       made = m.createOpening(host.current, {
         onOpen: () => { scrollTo(0, 0); onOpen(); },
-        onGone: (o) => gsap.to(stage.current, { autoAlpha: 0, duration: 0.3, ease: 'sine.inOut', onComplete: () => { o.dispose(); onGone(); ScrollTrigger.refresh(); } }),
+        onGone: (o) => gsap.to(stage.current, { autoAlpha: 0, duration: 0.18, ease: 'none', onComplete: () => { o.dispose(); onGone(); ScrollTrigger.refresh(); } }),
         debug,
       });
       api.current = made;
       if (debug) window.__op = made;
       if (wantOpen.current) made.open();
     }).catch((e) => { console.warn('3D opening unavailable', e); if (!dead) setFallback(true); });
-    // the envelope's foil line is drawn with the script face, so load it first
-    Promise.all([document.fonts.ready, document.fonts.load('400 48px "Pinyon Script"').catch(() => null), document.fonts.load('italic 300 64px "Cormorant Garamond"').catch(() => null)]).then(start);
+    // the envelope's foil line is drawn in the card's italic, so load it first
+    Promise.all([document.fonts.ready, document.fonts.load('italic 500 48px "Cormorant Garamond"').catch(() => null), document.fonts.load('600 48px Cinzel').catch(() => null), document.fonts.load('500 48px Cinzel').catch(() => null)]).then(start);
     // a rotation or resize before opening rebuilds the scene for the new shape
     let t;
     const onResize = () => {

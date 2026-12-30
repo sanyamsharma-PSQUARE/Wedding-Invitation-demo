@@ -36,7 +36,9 @@ export async function heroCanvas(vw, vh, dpr) {
   if (frm) {
     const r = frm.getBoundingClientRect();
     const m = /url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(frm).backgroundImage);
-    if (m) { const img = await loadImage(m[1]); drawCover(ctx, img, r.left, r.top, r.width, r.height); }
+    // honour the page's background-position so the card and page line up exactly
+    const pos = getComputedStyle(frm).backgroundPosition.split(',')[0].trim().split(/\s+/).map((v) => (v.endsWith('%') ? parseFloat(v) / 100 : 0.5));
+    if (m) { const img = await loadImage(m[1]); drawCover(ctx, img, r.left, r.top, r.width, r.height, pos[0] ?? 0.5, pos[1] ?? 0.5); }
   }
 
   const tx = hero.querySelector('.tx');
@@ -69,14 +71,20 @@ export async function heroCanvas(vw, vh, dpr) {
     }
   }
 
-  // ornamental rule (an <svg><use href="#rule"></svg>)
-  const rule = tx.querySelector('svg.rule');
+  // ornamental rules (<svg><use href="#rule"></svg>) and plain gold hairlines (<i class="hair">)
   const sym = document.getElementById('rule');
-  if (rule && sym) {
+  for (const rule of tx.querySelectorAll('svg.rule')) {
+    if (!sym) break;
+    if (getComputedStyle(rule).visibility === 'hidden') continue; // pops out after opening
     const r = rule.getBoundingClientRect(), col = getComputedStyle(rule).color;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${sym.getAttribute('viewBox')}" width="${r.width}" height="${r.height}" style="color:${col}">${sym.innerHTML.replace(/currentColor/g, col)}</svg>`;
     const img = await loadImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
     ctx.drawImage(img, r.left, r.top, r.width, r.height);
+  }
+  for (const h of tx.querySelectorAll('i.hair')) {
+    const r = h.getBoundingClientRect();
+    ctx.fillStyle = getComputedStyle(h).backgroundColor;
+    ctx.fillRect(r.left, r.top, r.width, r.height);
   }
   return c;
 }

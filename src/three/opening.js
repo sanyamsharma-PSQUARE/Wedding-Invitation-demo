@@ -129,9 +129,9 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
     const fs = Math.min(0.112, (top - bot) * 0.44) * px, gy = Y((top + bot) / 2 + 0.01);
     { // addressed by hand, in sepia ink
       const c = alb; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.font = `400 ${fs}px "Pinyon Script", cursive`;
+      c.font = `italic 500 ${fs}px "Cormorant Garamond", serif`;
       const tw = c.measureText('For you & your family').width, maxW = 0.74 * W * px;
-      if (tw > maxW) c.font = `400 ${fs * maxW / tw}px "Pinyon Script", cursive`;
+      if (tw > maxW) c.font = `italic 500 ${fs * maxW / tw}px "Cormorant Garamond", serif`;
       c.fillStyle = 'rgba(74,54,34,.9)';
       c.fillText('For you & your family', X(0), gy);
       c.restore();
@@ -198,7 +198,7 @@ export function createOpening(host, { onOpen, onGone, debug } = {}) {
   rig.add(flapA, flapB, flapC);
 
   // paint the liners (flap inside + envelope inside) once the painting is in
-  loadImage('art/env.webp').then((img) => {
+  loadImage('art/rx-liner.webp').then((img) => {
     const lw = small ? 640 : 900;
     const lc = document.createElement('canvas'); lc.width = lw; lc.height = Math.round(lw * fd / W);
     const x = lc.getContext('2d'), px = lw / W;

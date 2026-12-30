@@ -23,5 +23,12 @@
       ]
     }
   ],
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/reception",
+      "destination": "https://reception-invitation-ochre-three.vercel.app/",
+      "permanent": false
+    }
+  ]
 }

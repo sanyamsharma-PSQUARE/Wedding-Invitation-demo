@@ -1,47 +1,33 @@
 // Everything a non-developer may want to change lives in this one file.
-// Venues, timings and family names are sample details for now.
 
-export const SITE = {
-  weddingAt: '2027-01-31T11:00:00+05:30', // countdown target, India time
+export const WEDDING = {
+  at: '2027-01-31T09:30:00+05:30', // countdown target, India time: the Anand Karaj
   hashtag: '#PrabhKiArzoo',
-  rsvpBy: '10 January 2027',
-  rsvpEndpoint: '', // Google Apps Script web-app URL, see docs/RSVP-SETUP.md
-  rsvpStorageKey: 'pa-couture-rsvp-v1',
+
+  // names exactly as on the reception card
+  hosts: ['S. Dalip Singh', 'Late Sdn. Narinder Kaur'],
+  groomOf: ['S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
+  brideOf: ['Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
+  specialInvitation: ['Gundeep Singh', '& Ambreen Kaur', 'Bani Amrit Kaur'],
+  familyFlowers: ['Ganeev', 'Tarvar'],
 };
 
-export const FAMILIES = {
-  groom: ['Sardarni Harpreet Kaur', 'Sardar Gurmeet Singh'],
-  bride: ['Smt. Neelam Garg', 'Shri Rakesh Garg'],
-};
-
-const maps = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-const cal = (title, a, b, place) =>
-  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`Prabhsimran & Arzoo: ${title}`)}&dates=${a}/${b}&location=${encodeURIComponent(place)}`;
-
+// The functions, in order. Used by both the photo cards and the programme.
+//   id     picks the photograph (art/fn-<id>.webp) and the engraving (art/ev-<id>.webp)
+//   more   a second line under the name, where there is one
 export const FUNCTIONS = [
-  { id: 'mehendi', name: 'Mehendi', day: 'Friday', date: 29, month: 'January', mo: 'Jan', time: '4:00 PM onwards',
-    venue: 'Garg Residence', area: 'Sector 8, Chandigarh', dress: 'Soft greens and florals',
-    note: 'An afternoon of henna, music and chaat.', calendar: ['20270129T103000Z', '20270129T163000Z'] },
-  { id: 'haldi', name: 'Haldi', day: 'Saturday', date: 30, month: 'January', mo: 'Jan', time: '10:00 AM',
-    venue: 'Singh Residence', area: 'Sector 21, Chandigarh', dress: 'Yellows and whites',
-    note: 'Wear something you do not mind getting a little golden.', calendar: ['20270130T043000Z', '20270130T073000Z'] },
-  { id: 'sangeet', name: 'Sangeet', day: 'Saturday', date: 30, month: 'January', mo: 'Jan', time: '7:30 PM',
-    venue: 'The Royal Pavilion', area: 'Sector 17, Chandigarh', dress: 'Festive and bright',
-    note: 'An evening of song and dance from both families.', calendar: ['20270130T140000Z', '20270130T183000Z'] },
-  { id: 'wedding', name: 'Wedding', day: 'Sunday', date: 31, month: 'January', mo: 'Jan', time: '9:30 AM',
-    venue: 'Sheesh Mahal Gardens', area: 'Sector 9, Chandigarh', dress: 'Pastel traditional',
-    schedule: [['9:30 AM', 'Baraat and Milni'], ['11:00 AM', 'Ceremony'], ['1:30 PM', 'Lunch'], ['4:00 PM', 'Doli']],
-    calendar: ['20270131T040000Z', '20270131T113000Z'] },
-  { id: 'reception', name: 'Reception', day: 'Monday', date: 1, month: 'February', mo: 'Feb', time: '8:00 PM',
-    venue: 'AKM Resorts', area: 'Patiala Road, near Swastik Vihar, Zirakpur, Punjab 140603', dress: 'Evening formal, Indian or Western',
-    calendar: ['20270201T143000Z', '20270201T183000Z'] },
-].map((f) => ({ ...f, maps: maps(`${f.venue} ${f.area}`), calendarUrl: cal(f.name, f.calendar[0], f.calendar[1], `${f.venue}, ${f.area}`) }));
-
-export const RECEPTION = { at: '2027-02-01T20:00:00+05:30' };
-
-export const NOTES = [
-  ['Arrival', 'Valet parking is available at every venue.'],
-  ['Little ones', 'Children are warmly welcome at all celebrations.'],
-  ['Gifts', 'Your presence is the only gift we ask for.'],
-  ['Photographs', `Share yours with ${'#PrabhKiArzoo'}.`],
+  { id: 'paath', name: 'Paath Da Bhog', day: 'Friday', date: '29 January', time: 'Morning',
+    photo: 'A brass bowl with jasmine and white flowers in a sunlit marble hall', art: 'An engraved brass bowl of prasad with jasmine' },
+  { id: 'sangeet', name: 'Cocktail & Sangeet', day: 'Friday', date: '29 January', time: 'Evening',
+    photo: 'A dhol and champagne glasses in a palace courtyard lit with fairy lights', art: 'An engraved dholak with tassels' },
+  { id: 'haldi', name: 'Haldi', more: 'followed by Mehendi', day: 'Saturday', date: '30 January', time: '3:00 PM',
+    photo: 'A brass bowl of turmeric with marigolds and henna cones', art: 'An engraved bowl of turmeric with marigolds' },
+  { id: 'sundowner', name: 'Sundowner Party', more: 'at our residence, on the terrace', day: 'Saturday', date: '30 January', time: 'Evening',
+    photo: 'A terrace with cushions, lanterns and string lights at sunset', art: 'An engraved lantern with two glasses' },
+  { id: 'anand', name: 'Anand Karaj', more: 'followed by lunch', day: 'Sunday', date: '31 January', time: '9:30 AM',
+    photo: 'Ivory and blush silk stoles tied together, beside a jasmine garland', art: 'Two engraved wedding garlands' },
+  { id: 'pheras', name: 'Hindu Wedding Pheras', day: 'Sunday', date: '31 January', time: '6:30 PM',
+    photo: 'A floral mandap at dusk with the sacred fire and candles', art: 'An engraved havan kund with its fire' },
+  { id: 'reception', name: 'Wedding Reception', day: 'Monday', date: '1 February', time: '8:00 PM',
+    photo: 'A candlelit reception table with roses', art: 'An engraved crystal chandelier' },
 ];
