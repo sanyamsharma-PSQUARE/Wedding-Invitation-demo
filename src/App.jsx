@@ -224,6 +224,14 @@ export default function App() {
 
   useEffect(() => { FX.init(); }, []);
   useEffect(() => { root.classList.toggle('lock', phase !== 'open'); }, [phase]);
+  // once the envelope is on screen its own pictures are in: fetch the rest of the
+  // card's quietly, so no photograph is still missing when a guest scrolls to it
+  useEffect(() => {
+    if (phase === 'loading') return;
+    document.querySelectorAll('#app img[loading="lazy"]').forEach((i) => { i.fetchPriority = 'low'; i.loading = 'eager'; });
+    const wide = matchMedia('(min-width:900px),(min-aspect-ratio:1/1)').matches;
+    new Image().src = `art/rx-close${wide ? '-wide' : ''}.webp`;
+  }, [phase]);
 
   return (
     <>
