@@ -69,12 +69,12 @@ export default function Functions() {
       <ul className="fnr" ref={rail} tabIndex={0} aria-label="The functions, a row you can scroll sideways" onPointerDown={take} onWheel={(e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) take(); }} onKeyDown={take}>
         {FUNCTIONS.map((f, i) => (
           <li className="fnc" key={f.id} aria-current={i === at ? 'true' : undefined} onClick={() => { if (i !== at) go(i); }}>
-            <div className="fnp"><img src={`art/fn-${f.id}.webp`} alt={f.photo} width="720" height="795" loading="lazy" draggable="false" /></div>
+            <div className="fnp"><img src={`art/fn-${f.pic || f.id}.webp`} alt={f.photo} width="720" height="795" loading="lazy" draggable="false" /></div>
             <div className="fnt">
               <p className="cap">{f.day}, {f.date}</p>
               <h3 className="sub">{f.name}</h3>
+              <p className="when">{f.time}{f.onwards && ' onwards'}</p>
               {f.more && <p className="txt">{f.more}</p>}
-              <p className="when">{f.time}</p>
             </div>
           </li>
         ))}

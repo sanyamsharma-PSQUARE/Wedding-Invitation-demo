@@ -34,7 +34,7 @@ export default function Programme() {
         .from(r.querySelector('.pd'), { autoAlpha: 0, y: 8, duration: 0.8, ease: 'power3.out' }, 0.1)
         // the time is written in, left to right
         .fromTo(r.querySelector('.pt span'), { clipPath: 'inset(-20% 100% -30% -10%)' }, { clipPath: 'inset(-20% -10% -30% -10%)', duration: 1, ease: 'power2.inOut' }, 0.2)
-        .from(r.querySelectorAll('.pn3,.pm'), { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.55);
+        .from(r.querySelectorAll('.po,.pn3,.pm'), { autoAlpha: 0, y: 8, duration: 0.8, stagger: 0.08, ease: 'power3.out' }, 0.55);
     });
     return () => ro.disconnect();
   }, { scope: ref });
@@ -52,6 +52,7 @@ export default function Programme() {
               <div className="tx">
                 <p className="pd">{f.day}, {f.date}</p>
                 <p className="pt"><span>{lower(f.time)}</span></p>
+                {f.onwards && <p className="po">onwards</p>}
                 <h3 className="pn3">{f.name}</h3>
                 {f.more && <p className="pm">{f.more}</p>}
               </div>
