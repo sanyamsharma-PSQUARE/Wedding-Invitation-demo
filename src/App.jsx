@@ -9,14 +9,13 @@ import Opening3D from './components/Opening3D.jsx';
 import { WEDDING as W } from './data/content.js';
 import Countdown from './components/Countdown.jsx';
 import Rule from './components/Rule.jsx';
-import Functions from './components/Functions.jsx';
 import Programme from './components/Programme.jsx';
 
 initTextures();
 
 /* The wedding invitation of Prabhsimran & Arzoo. It shares its paper, seal,
-   lettering and way of moving with the reception card; the opening scene, the
-   functions and the programme are its own. */
+   lettering and way of moving with the reception card; the opening scene
+   and the programme are its own. */
 
 /* the couple's names, written once */
 const Names = () => (
@@ -106,9 +105,6 @@ function Film({ play }) {
       .from(f, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
       .from(f.firstElementChild, { scale: 1.1, duration: 2.2, ease: 'power3.out' }, 0));
 
-    // ---- Functions: the row of cards is dealt in from the right, one after another.
-    gsap.from('.fnc', { translate: '90px 0px', opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, clearProps: 'opacity,translate', scrollTrigger: { trigger: '.fnr', start: 'top 82%', once: true } });
-
     // ---- Close: the garden settles and the candles come up under the names.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 65%', once: true } })
       .from('.pf .bg', { scale: 1.08, duration: 2.6, ease: 'power3.out' }, 0)
@@ -179,8 +175,6 @@ function Film({ play }) {
         <Rule rv="rule" />
         <p className="stm" data-rv="lines">Join us for four days of love and celebration as we mark the beginning of our beautiful journey together.</p>
       </section>
-
-      <Functions />
 
       <Countdown />
 

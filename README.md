@@ -5,8 +5,7 @@ theme (golden light, ivory marble, roses, Cinzel and Cormorant) with the
 reception card in the Reception-Invitation repository.
 
 **In order:** the sealed envelope, the opening scene, the hosts' invitation, the
-couple, the functions (photo cards that glide by themselves until touched), the
-countdown with falling petals, the programme, the family, and the close.
+couple, the countdown with falling petals, the programme, the family, and the close.
 
 ## Running and deploying
 

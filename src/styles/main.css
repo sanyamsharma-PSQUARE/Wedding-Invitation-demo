@@ -178,29 +178,6 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @keyframes tick{from{opacity:.7;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .cal{display:grid;justify-items:center;gap:6px;margin-top:36px}
 
-/* ---------- the functions: photo cards in a row ---------- */
-.fns{padding-left:0;padding-right:0}
-.fnr{--w:min(76vw,300px);position:relative;display:flex;gap:14px;margin:30px 0 0;padding:6px calc(50% - var(--w) / 2) 56px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-.fnr::-webkit-scrollbar{display:none}
-.fnc{position:relative;display:flex;flex-direction:column;flex:0 0 var(--w);scroll-snap-align:center;padding:26px 18px 30px;border-radius:var(--r-paper);background:var(--card);box-shadow:0 1px 2px rgba(90,60,30,.06),0 26px 44px -26px rgba(110,78,40,.44)}
-.fnc::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);border-radius:2px;pointer-events:none}
-.fnt{margin:auto 0}
-.fnp{flex:none;width:80%;margin:0 auto 24px;aspect-ratio:.9;border-radius:999px 999px 3px 3px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--card),0 0 0 7px var(--line2)}
-.fnp img{width:100%;height:100%;object-fit:cover}
-.fnc .cap{letter-spacing:.1em;text-indent:.1em}
-.fnc .sub{margin-top:6px;letter-spacing:.05em;text-indent:.05em;text-wrap:balance}
-.fnc .txt{margin-top:6px;font-size:18px}
-.when{margin-top:6px;font:500 17px/1.4 var(--cap);letter-spacing:.06em;color:var(--gold3)}
-.fnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:-18px}
-.fnav button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer;transition:opacity 240ms ease,scale 160ms var(--eo)}
-.fnav button:active{scale:.94}.fnav button:disabled{opacity:.28;cursor:default}
-.fnav svg{width:24px;height:24px}
-.dots{display:flex;gap:9px}
-.dots i{width:6px;height:6px;rotate:45deg;background:var(--gold);opacity:.38;transition:opacity 300ms ease,scale 300ms var(--eo)}
-.dots i.on{opacity:1;scale:1.5}
-@media (min-width:900px){.fnr{--w:372px;gap:28px;margin-top:44px;padding-bottom:70px}.fnc{padding:34px 26px 38px;cursor:default}.fnc:not([aria-current]){cursor:pointer}.fnp{margin-bottom:30px}.fnc .cap{font-size:13px}.fnc .sub{font-size:22px}.fnc .txt{font-size:21px}.when{font-size:20px}}
-@media (min-width:1240px){.fnr{padding-left:calc(50% - var(--w) * 1.5 - 28px);padding-right:calc(50% - var(--w) * 1.5 - 28px)}}
-
 /* ---------- the programme: engravings either side of a gold line ---------- */
 .prog{position:relative;margin:56px auto 0;max-width:440px}
 .prog ol{list-style:none;margin:0;padding:0}
@@ -323,3 +300,5 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 @media (max-height:780px) and (max-width:899px){.ph .tx>.cap:first-child{letter-spacing:.06em;text-indent:.06em}}
 @media (max-height:760px) and (min-width:900px){.ph .tx{top:38%}}
 @media (max-height:480px){.ph{min-height:560px}}
+
+.say+.wait{margin-top:var(--sec)}
