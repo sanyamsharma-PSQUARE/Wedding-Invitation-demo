@@ -57,21 +57,14 @@ export default function Opening3D({ active, onOpen, onGone }) {
     if (opened.current) return;
     opened.current = true;
     haptic(12);
-    gsap.to(stage.current.querySelectorAll('.o3-top,.o3-hint,.o3-skip'), { autoAlpha: 0, duration: 0.35, ease: 'sine.out' });
+    gsap.to(stage.current.querySelectorAll('.o3-top,.o3-hint'), { autoAlpha: 0, duration: 0.35, ease: 'sine.out' });
     if (api.current) api.current.open(); else wantOpen.current = true;
   };
-  const skip = () => {
-    opened.current = true;
-    scrollTo(0, 0); onOpen();
-    gsap.to(stage.current, { autoAlpha: 0, duration: 0.5, onComplete: () => { api.current && api.current.dispose(); onGone(); ScrollTrigger.refresh(); } });
-  };
-
   return (
     <div className="o3" ref={stage} aria-label="Sealed invitation">
       <div className="o3-gl" ref={host} />
       <button className="o3-tap" onClick={open} aria-label="Break the seal and open the invitation" />
       <div className="o3-top"><span className="lab">An invitation</span></div>
-      <button className="o3-skip" onClick={skip}>Skip</button>
       <div className="o3-hint"><span className="lab">Touch the seal to open</span></div>
     </div>
   );

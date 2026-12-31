@@ -30,7 +30,7 @@ export default function Envelope({ active, onOpen, onGone }) {
     haptic(12);
     const card = stage.querySelector('.e3-card');
     gsap.timeline({ defaults: { ease: 'power3.inOut' } })
-      .to('.e3-top,.e3-hint,.e3-skip', { autoAlpha: 0, duration: 0.3 }, 0)
+      .to('.e3-top,.e3-hint', { autoAlpha: 0, duration: 0.3 }, 0)
       // bow and seal are lifted as one object: toward the camera first
       // (larger, shadow widening and softening), then drawn up and away
       .to('.e3-knot', { scale: 1.12, y: -14, rotation: -3, filter: 'drop-shadow(0px 28px 22px rgba(50,30,10,0.26))', duration: 0.55, ease: 'power2.out' }, 0.05)
@@ -83,7 +83,6 @@ export default function Envelope({ active, onOpen, onGone }) {
           </button>
         </div>
       </div>
-      <button className="e3-skip" onClick={() => open(true)}>Skip</button>
       <div className="e3-hint"><span className="lab">Touch the seal to open</span></div>
     </div>
   );
