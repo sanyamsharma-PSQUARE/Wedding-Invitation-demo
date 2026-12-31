@@ -17,6 +17,16 @@ initTextures();
    lettering and way of moving with the reception card; the opening scene
    and the programme are its own. */
 
+/* a paper kite for each child, its string running down to the name */
+const Kite = ({ n }) => (
+  <svg className="fly" viewBox="0 0 160 200" aria-hidden="true">
+    <g className="kt"><g>
+      <path d={n ? 'M88 62C94 112 66 150 80 196' : 'M70 44C62 104 96 146 80 196'} />
+      <image href={`art/kite-${n ? 'ivory' : 'blush'}.webp`} x={n ? 42 : 26} y={n ? 24 : 4} width="86" height="110" />
+    </g></g>
+  </svg>
+);
+
 /* the couple's names, written once */
 const Names = () => (
   <><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Arzoo</span></>
@@ -100,10 +110,17 @@ function Film({ play }) {
     gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
       .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
       .from('.garland', { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
-    // ---- The couple: each keepsake comes up out of the haze above the name it stands for.
-    q('.one figure').forEach((f) => gsap.timeline({ scrollTrigger: { trigger: f, start: 'top 84%', once: true } })
-      .from(f, { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
-      .from(f.firstElementChild, { scale: 1.1, duration: 2.2, ease: 'power3.out' }, 0));
+    // ---- The couple: the two peacocks come towards each other out of the haze.
+    gsap.timeline({ defaults: { duration: 2.2, ease: 'power3.out' }, scrollTrigger: { trigger: '.birds', start: 'top 82%', once: true } })
+      .from('.birds', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
+      .from('.birds .pl', { xPercent: -3.5 }, 0)
+      .from('.birds .pr', { xPercent: 3.5 }, 0);
+    // ---- The little ones: their kites climb on the string, then sway while in view.
+    q('.fly .kt').forEach((k, n) => {
+      gsap.from(k, { scale: 0.3, opacity: 0, svgOrigin: '80 196', duration: 1.8, delay: n * 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.kids', start: 'top 82%', once: true } });
+      const sway = gsap.fromTo(k.firstElementChild, { rotation: n ? 5 : -5 }, { rotation: n ? -4 : 4, svgOrigin: '80 196', duration: 3.4 + n * 0.7, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true });
+      ScrollTrigger.create({ trigger: '.kids', start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? sway.play() : sway.pause()) });
+    });
 
     // ---- Close: the garden settles and the candles come up under the names.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 65%', once: true } })
@@ -153,8 +170,9 @@ function Film({ play }) {
       </section>
 
       <section className="duo" aria-label="The couple">
+        {/* one picture in two soft-edged halves, so the pair can drift in towards each other */}
+        <figure className="birds" role="img" aria-label="Two white peacocks among roses, facing each other"><i className="pl" /><i className="pr" /></figure>
         <div className="one">
-          <figure><img src="art/rx-groom.webp" alt="An ivory wedding turban with a pearl and gold brooch, among roses" loading="lazy" width="1460" height="860" /></figure>
           <div data-seq="">
             <p className="nm" data-rv="capitals"><span className="w">Prabhsimran</span></p>
             <p className="txt" data-rv="lines"><span>son of</span><span>{W.groomOf[0]}</span><span>{W.groomOf[1]}</span></p>
@@ -162,7 +180,6 @@ function Film({ play }) {
         </div>
         <p className="nm joint" data-seq="" aria-hidden="true"><span className="amp" data-rv="rise"><i className="hair" />&amp;<i className="hair" /></span></p>
         <div className="one">
-          <figure><img src="art/rx-bride.webp" alt="Pearl and blush bridal bangles with gold kaleere, among roses" loading="lazy" width="1536" height="860" /></figure>
           <div data-seq="">
             <p className="nm" data-rv="capitals"><span className="w">Arzoo</span></p>
             <p className="txt" data-rv="lines"><span>daughter of</span><span>{W.brideOf[0]}</span><span>{W.brideOf[1]}</span></p>
@@ -188,10 +205,14 @@ function Film({ play }) {
           <p className="sub couple" data-rv="capitals"><span>{W.specialInvitation[0]}</span> <span>{W.specialInvitation[1]}</span></p>
           <p className="sub" data-rv="capitals">{W.specialInvitation[2]}</p>
         </div>
-        <div className="blooms" data-seq="">
-          <p className="txt" data-rv="lines">and our family flowers</p>
-          <img src="art/rx-blooms.webp" alt="Two small roses, one ivory and one blush" loading="lazy" width="956" height="420" data-rv="rise" />
-          <div className="kids"><p className="sub" data-rv="capitals">{W.familyFlowers[0]}</p><p className="sub" data-rv="capitals">{W.familyFlowers[1]}</p></div>
+        <div className="young" data-seq="">
+          <p className="txt" data-rv="lines">and the little ones of the family</p>
+          <div className="kids">
+            {W.littleOnes.map((name, n) => (
+              <div key={name}><Kite n={n} /><p className="sub" data-rv="capitals">{name}</p></div>
+            ))}
+          </div>
+          <p className="txt" data-rv="lines">who can&rsquo;t wait to celebrate with you</p>
         </div>
       </section>
 
@@ -202,7 +223,6 @@ function Film({ play }) {
           <p className="nm" data-rv="rise"><Names /></p>
           <Rule rv="rule" />
           <p className="txt" data-rv="lines">We look forward to celebrating with you.</p>
-          <p className="txt tag" data-rv="lines">{W.hashtag}</p>
         </div>
         <div className="gar" aria-hidden="true"><div className="bg" /></div>
       </footer>
