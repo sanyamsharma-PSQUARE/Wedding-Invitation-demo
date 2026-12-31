@@ -16,8 +16,8 @@ export const WEDDING = {
 //   more     a second line under the name, where there is one
 //   onwards  true adds "onwards" to the time
 export const FUNCTIONS = [
-  { id: 'gurdwara', name: 'Paath Da Bhog', day: 'Friday', date: '29 January', time: '8:30 AM',
-    art: 'An engraved gurdwara with its domes and steps' },
+  { id: 'granth', name: 'Paath Da Bhog', day: 'Friday', date: '29 January', time: '8:30 AM',
+    art: 'An engraving of the holy book resting on its cushions under a canopy' },
   { id: 'sangeet', name: 'Cocktail & Sangeet', day: 'Friday', date: '29 January', time: '8:00 PM', onwards: true,
     art: 'An engraved dholak with tassels' },
   { id: 'haldi', name: 'Haldi', more: 'followed by Mehendi', day: 'Saturday', date: '30 January', time: '2:00 PM',
@@ -26,8 +26,6 @@ export const FUNCTIONS = [
     art: 'An engraved lantern with two glasses' },
   { id: 'anand', name: 'Anand Karaj', more: 'followed by lunch at 2:00 PM', day: 'Sunday', date: '31 January', time: '9:30 AM',
     art: 'Two engraved wedding garlands' },
-  { id: 'pheras', name: 'Hindu Wedding Pheras', day: 'Sunday', date: '31 January', time: '6:30 PM',
-    art: 'An engraved havan kund with its fire' },
   { id: 'reception', name: 'Wedding Reception', day: 'Monday', date: '1 February', time: '7:00 PM', onwards: true,
     art: 'An engraved crystal chandelier' },
 ];

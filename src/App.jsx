@@ -17,16 +17,6 @@ initTextures();
    lettering and way of moving with the reception card; the opening scene
    and the programme are its own. */
 
-/* a paper kite for each child, its string running down to the name */
-const Kite = ({ n }) => (
-  <svg className="fly" viewBox="0 0 160 200" aria-hidden="true">
-    <g className="kt"><g>
-      <path d={n ? 'M88 62C94 112 66 150 80 196' : 'M70 44C62 104 96 146 80 196'} />
-      <image href={`art/kite-${n ? 'ivory' : 'blush'}.webp`} x={n ? 42 : 26} y={n ? 24 : 4} width="86" height="110" />
-    </g></g>
-  </svg>
-);
-
 /* the couple's names, written once */
 const Names = () => (
   <><span className="w">Prabhsimran</span><span className="amp"><i className="hair" aria-hidden="true" />&amp;<i className="hair" aria-hidden="true" /></span><span className="w">Arzoo</span></>
@@ -115,12 +105,10 @@ function Film({ play }) {
       .from('.birds', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
       .from('.birds .pl', { xPercent: -3.5 }, 0)
       .from('.birds .pr', { xPercent: 3.5 }, 0);
-    // ---- The little ones: their kites climb on the string, then sway while in view.
-    q('.fly .kt').forEach((k, n) => {
-      gsap.from(k, { scale: 0.3, opacity: 0, svgOrigin: '80 196', duration: 1.8, delay: n * 0.2, ease: 'power3.out', scrollTrigger: { trigger: '.kids', start: 'top 82%', once: true } });
-      const sway = gsap.fromTo(k.firstElementChild, { rotation: n ? 5 : -5 }, { rotation: n ? -4 : 4, svgOrigin: '80 196', duration: 3.4 + n * 0.7, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true });
-      ScrollTrigger.create({ trigger: '.kids', start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? sway.play() : sway.pause()) });
-    });
+    // ---- The little ones: their swing comes down out of the haze, then rocks gently while in view.
+    gsap.from('.jhoola', { yPercent: -12, opacity: 0, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.jhoola', start: 'top 82%', once: true } });
+    const rock = gsap.fromTo('.jhoola img', { rotation: -2.4 }, { rotation: 2.4, transformOrigin: '50% -30%', duration: 2.6, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true });
+    ScrollTrigger.create({ trigger: '.jhoola', start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? rock.play() : rock.pause()) });
 
     // ---- Close: the garden settles and the candles come up under the names.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 65%', once: true } })
@@ -207,11 +195,8 @@ function Film({ play }) {
         </div>
         <div className="young" data-seq="">
           <p className="txt" data-rv="lines">and the little ones of the family</p>
-          <div className="kids">
-            {W.littleOnes.map((name, n) => (
-              <div key={name}><Kite n={n} /><p className="sub" data-rv="capitals">{name}</p></div>
-            ))}
-          </div>
+          <div className="jhoola"><img src="art/jhoola.webp" alt="Two fluffy little birds in jasmine garlands, side by side on a flower swing" width="472" height="622" loading="lazy" /></div>
+          <div className="kids"><p className="sub" data-rv="capitals">{W.littleOnes[0]}</p><p className="sub" data-rv="capitals">{W.littleOnes[1]}</p></div>
           <p className="txt" data-rv="lines">who can&rsquo;t wait to celebrate with you</p>
         </div>
       </section>
