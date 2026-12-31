@@ -143,11 +143,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:1.5px soli
 /* ---------- the family ---------- */
 .kin .couple{margin:10px 0 6px}
 @media (max-width:599px){.kin .title span,.kin .couple span{display:block}}
-.young{margin:48px auto 0;width:min(100%,340px)}
-.jhoola{width:236px;margin:6px auto 0}
-.jhoola img{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 9px rgba(110,78,40,.16))}
-.kids{display:grid;grid-template-columns:1fr 1fr;width:272px;margin:16px auto 14px}
-@media (min-width:900px){.young{width:520px;margin-top:64px}.jhoola{width:300px}.kids{width:360px}}
+.young{margin-top:64px}
+.kids{margin-top:14px}
+.kids .sub+.sub{margin-top:6px}
+@media (min-width:900px){.young{margin-top:88px}}
 
 /* ---------- the invitation line ---------- */
 .say{padding-top:calc(var(--sec) * .8)}

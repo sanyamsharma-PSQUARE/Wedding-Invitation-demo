@@ -105,10 +105,6 @@ function Film({ play }) {
       .from('.birds', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
       .from('.birds .pl', { xPercent: -3.5 }, 0)
       .from('.birds .pr', { xPercent: 3.5 }, 0);
-    // ---- The little ones: their swing comes down out of the haze, then rocks gently while in view.
-    gsap.from('.jhoola', { yPercent: -12, opacity: 0, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: '.jhoola', start: 'top 82%', once: true } });
-    const rock = gsap.fromTo('.jhoola img', { rotation: -2.4 }, { rotation: 2.4, transformOrigin: '50% -30%', duration: 2.6, ease: 'sine.inOut', repeat: -1, yoyo: true, paused: true });
-    ScrollTrigger.create({ trigger: '.jhoola', start: 'top bottom', end: 'bottom top', onToggle: (st) => (st.isActive ? rock.play() : rock.pause()) });
 
     // ---- Close: the garden settles and the candles come up under the names.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 65%', once: true } })
@@ -194,10 +190,9 @@ function Film({ play }) {
           <p className="sub" data-rv="capitals">{W.specialInvitation[2]}</p>
         </div>
         <div className="young" data-seq="">
-          <p className="txt" data-rv="lines">and the little ones of the family</p>
-          <div className="jhoola"><img src="art/jhoola.webp" alt="Two fluffy little birds in jasmine garlands, side by side on a flower swing" width="472" height="622" loading="lazy" /></div>
+          <h2 className="title" data-rv="capitals">Little Ones</h2>
+          <Rule rv="rule" />
           <div className="kids"><p className="sub" data-rv="capitals">{W.littleOnes[0]}</p><p className="sub" data-rv="capitals">{W.littleOnes[1]}</p></div>
-          <p className="txt" data-rv="lines">who can&rsquo;t wait to celebrate with you</p>
         </div>
       </section>
 
