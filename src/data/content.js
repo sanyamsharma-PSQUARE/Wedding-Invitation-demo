@@ -26,6 +26,6 @@ export const FUNCTIONS = [
     art: 'An engraved lantern with two glasses' },
   { id: 'anand', name: 'Anand Karaj', more: 'followed by lunch at 2:00 PM', day: 'Sunday', date: '31 January', time: '9:30 AM',
     art: 'Two engraved wedding garlands' },
-  { id: 'aisle', name: 'Wedding Reception', day: 'Monday', date: '1 February', time: '7:00 PM', onwards: true,
+  { id: 'aisle2', name: 'Wedding Reception', day: 'Monday', date: '1 February', time: '7:00 PM', onwards: true,
     art: 'The newly married couple from behind, walking down the aisle hand in hand, he in an embroidered beige sherwani, she in a pink lehenga with a long veil' },
 ];

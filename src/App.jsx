@@ -100,11 +100,10 @@ function Film({ play }) {
     gsap.timeline({ scrollTrigger: { trigger: '.letter', start: 'top 86%', once: true } })
       .from('.letter', { y: 48, opacity: 0, duration: 1.3, ease: 'expo.out', clearProps: 'transform,opacity' }, 0)
       .from('.garland', { yPercent: -14, opacity: 0, duration: 1.6, ease: 'power3.out', clearProps: 'transform,opacity' }, 0.15);
-    // ---- The couple: the two peacocks come towards each other out of the haze.
-    gsap.timeline({ defaults: { duration: 2.2, ease: 'power3.out' }, scrollTrigger: { trigger: '.birds', start: 'top 82%', once: true } })
-      .from('.birds', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
-      .from('.birds .pl', { xPercent: -3.5 }, 0)
-      .from('.birds .pr', { xPercent: 3.5 }, 0);
+    // ---- The couple: they come up out of the golden haze, as if just setting off down the aisle.
+    gsap.timeline({ scrollTrigger: { trigger: '.wed', start: 'top 78%', once: true } })
+      .from('.wed', { opacity: 0, duration: 1.4, ease: 'sine.out' }, 0)
+      .from('.wed img', { scale: 1.06, y: 22, transformOrigin: '50% 100%', duration: 2.4, ease: 'power3.out' }, 0);
 
     // ---- Family: the roses at the sides grow upwards from their thickest blooms, one just after the other.
     gsap.timeline({ defaults: { duration: 2.4, ease: 'power2.out' }, scrollTrigger: { trigger: '.kin', start: 'top 72%', once: true } })
@@ -158,8 +157,7 @@ function Film({ play }) {
       </section>
 
       <section className="duo" aria-label="The couple">
-        {/* one picture in two soft-edged halves, so the pair can drift in towards each other */}
-        <figure className="birds" role="img" aria-label="Two white peacocks among roses, facing each other"><i className="pl" /><i className="pr" /></figure>
+        <figure className="wed"><img src="art/couple-aisle2.webp" alt="The bride and groom from behind, walking down a petal-strewn aisle hand in hand" width="908" height="1250" loading="lazy" /></figure>
         <div className="one">
           <div data-seq="">
             <p className="nm" data-rv="capitals"><span className="w">Prabhsimran</span></p>
