@@ -106,6 +106,10 @@ function Film({ play }) {
       .from('.birds .pl', { xPercent: -3.5 }, 0)
       .from('.birds .pr', { xPercent: 3.5 }, 0);
 
+    // ---- Family: the roses at the sides grow upwards from their thickest blooms, one just after the other.
+    gsap.timeline({ defaults: { duration: 2.4, ease: 'power2.out' }, scrollTrigger: { trigger: '.kin', start: 'top 72%', once: true } })
+      .fromTo('.spray', { clipPath: 'inset(82% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', stagger: 0.18, clearProps: 'clipPath' }, 0)
+      .from('.spray', { opacity: 0, duration: 1.2, ease: 'sine.out', stagger: 0.18 }, 0);
     // ---- Close: the garden settles and the candles come up under the names.
     gsap.timeline({ scrollTrigger: { trigger: '.pf', start: 'top 65%', once: true } })
       .from('.pf .bg', { scale: 1.08, duration: 2.6, ease: 'power3.out' }, 0)
@@ -182,6 +186,8 @@ function Film({ play }) {
       <Programme />
 
       <section className="sec kin">
+        <img className="spray l" src="art/spray-left.webp" alt="" width="360" height="1536" loading="lazy" />
+        <img className="spray r" src="art/spray-right.webp" alt="" width="360" height="1536" loading="lazy" />
         <div data-seq="">
           <h2 className="title" data-rv="capitals"><span>Special</span> <span>Invitation</span></h2>
           <Rule rv="rule" />
