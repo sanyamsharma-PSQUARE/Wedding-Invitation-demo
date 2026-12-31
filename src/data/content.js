@@ -8,7 +8,7 @@ export const WEDDING = {
   groomOf: ['S. Rajinder Mohan Singh', '& Sdn. Prabhjot Kaur'],
   brideOf: ['Late Mr. Dinesh Garg', '& Mrs. Kajal Garg'],
   specialInvitation: ['Gundeep Singh', '& Ambreen Kaur', 'Bani Amrit Kaur'],
-  littleOnes: ['Ganeev', 'Tarvar'],
+  littleOnes: ['Tarvar', 'Ganeev'],
 };
 
 // The functions, in order. Shown in the programme.
